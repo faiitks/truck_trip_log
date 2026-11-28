@@ -220,6 +220,33 @@
       </div>
     </section>
 
+      <!-- CARTOON ROUTE MAP WIDGET (สำหรับตกแต่งและดูภาพรวมจุดส่งแบบน่ารัก) -->
+        <section class="bg-[#F8F9FA] rounded-3xl border-2 border-[#C0C0C0] shadow-lg overflow-hidden">
+          <div class="px-5 py-3 bg-[#D3D3D3]/70 border-b border-[#C0C0C0] flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-2xl bg-[#696969] text-emerald-300 flex items-center justify-center shadow-sm shrink-0">
+                <i class="fa-solid fa-map-location-dot text-xl"></i>
+              </div>
+              <div>
+                <h3 class="text-sm sm:text-base font-cute font-bold text-gray-800 flex items-center gap-2">
+                  แผนที่เส้นทางจำลอง (Cartoon Route)
+                  <span id="cartoon-map-badge" class="text-[10px] font-sans font-semibold px-2.5 py-0.5 rounded-full bg-white text-[#696969] border border-[#A9A9A9]">
+                    แสดงเส้นทางล่าสุด
+                  </span>
+                </h3>
+                <p id="cartoon-map-subtitle" class="text-[11px] text-[#696969]">คลิกปุ่ม "ดูเส้นทาง" ในตาราง หรือพิมพ์ในฟอร์มเพื่อดูภาพจำลองจุดส่ง</p>
+              </div>
+            </div>
+            <a id="cartoon-map-ext-link" href="https://maps.google.com" target="_blank" rel="noopener noreferrer"
+              class="px-3.5 py-1.5 rounded-2xl bg-white hover:bg-[#D3D3D3] text-rose-600 border border-[#A9A9A9] text-xs font-cute font-bold flex items-center gap-1.5 transition shadow-sm">
+              <i class="fa-solid fa-location-dot"></i>
+              <span>เปิดลิงก์ Google Map</span>
+            </a>
+          </div>
+          <!-- พื้นที่วาด SVG แผนที่การ์ตูน (ขยายความสูงอัตโนมัติตามจำนวนจุดส่ง เพื่อให้แสดงครบทุกจุด) -->
+          <div id="cartoon-map-canvas" class="w-full bg-gradient-to-b from-[#e8f4ea] via-[#f1f5f9] to-[#e2e8f0] p-2"></div>
+        </section>
+    
     <!-- Workspace Grid: Left Form (DimGray Theme - 5 cols) + Right Cartoon Map & Log Table (7 cols) -->
     <div class="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
 
@@ -512,32 +539,7 @@
       <!-- RIGHT: Cartoon Map Route Preview + ตารางรายการวิ่งรถ -->
       <div class="xl:col-span-7 space-y-5">
 
-        <!-- CARTOON ROUTE MAP WIDGET (สำหรับตกแต่งและดูภาพรวมจุดส่งแบบน่ารัก) -->
-        <section class="bg-[#F8F9FA] rounded-3xl border-2 border-[#C0C0C0] shadow-lg overflow-hidden">
-          <div class="px-5 py-3 bg-[#D3D3D3]/70 border-b border-[#C0C0C0] flex flex-wrap items-center justify-between gap-2">
-            <div class="flex items-center gap-3">
-              <div class="w-10 h-10 rounded-2xl bg-[#696969] text-emerald-300 flex items-center justify-center shadow-sm shrink-0">
-                <i class="fa-solid fa-map-location-dot text-xl"></i>
-              </div>
-              <div>
-                <h3 class="text-sm sm:text-base font-cute font-bold text-gray-800 flex items-center gap-2">
-                  แผนที่เส้นทางจำลอง (Cartoon Route)
-                  <span id="cartoon-map-badge" class="text-[10px] font-sans font-semibold px-2.5 py-0.5 rounded-full bg-white text-[#696969] border border-[#A9A9A9]">
-                    แสดงเส้นทางล่าสุด
-                  </span>
-                </h3>
-                <p id="cartoon-map-subtitle" class="text-[11px] text-[#696969]">คลิกปุ่ม "ดูเส้นทาง" ในตาราง หรือพิมพ์ในฟอร์มเพื่อดูภาพจำลองจุดส่ง</p>
-              </div>
-            </div>
-            <a id="cartoon-map-ext-link" href="https://maps.google.com" target="_blank" rel="noopener noreferrer"
-              class="px-3.5 py-1.5 rounded-2xl bg-white hover:bg-[#D3D3D3] text-rose-600 border border-[#A9A9A9] text-xs font-cute font-bold flex items-center gap-1.5 transition shadow-sm">
-              <i class="fa-solid fa-location-dot"></i>
-              <span>เปิดลิงก์ Google Map</span>
-            </a>
-          </div>
-          <!-- พื้นที่วาด SVG แผนที่การ์ตูน (ขยายความสูงอัตโนมัติตามจำนวนจุดส่ง เพื่อให้แสดงครบทุกจุด) -->
-          <div id="cartoon-map-canvas" class="w-full bg-gradient-to-b from-[#e8f4ea] via-[#f1f5f9] to-[#e2e8f0] p-2"></div>
-        </section>
+      
 
         <!-- ตารางรายการวิ่งรถ -->
         <section class="bg-[#F8F9FA] rounded-3xl border-2 border-[#C0C0C0] shadow-xl overflow-hidden flex flex-col">
