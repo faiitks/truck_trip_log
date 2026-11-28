@@ -151,7 +151,23 @@
             <p id="cartoon-map-subtitle" class="text-[10px] sm:text-[11px] text-[#696969] truncate">คลิก "ดูเส้นทาง" หรือพิมพ์ในฟอร์ม</p>
           </div>
         </div>
-        <div class="flex items-center gap-1.5 shrink-0">
+        <div class="flex items-center gap-1 sm:gap-1.5 shrink-0">
+          <!-- ปุ่มซูมเข้า / ซูมออกแผนที่ -->
+          <div class="flex items-center bg-white rounded-xl border border-[#A9A9A9] overflow-hidden shadow-sm">
+            <button type="button" onclick="zoomCartoonMap(-0.2)" title="ซูมออก"
+              class="w-7 h-7 sm:w-8 sm:h-8 hover:bg-[#D3D3D3] text-gray-700 flex items-center justify-center transition cursor-pointer">
+              <i class="fa-solid fa-magnifying-glass-minus text-[11px]"></i>
+            </button>
+            <button type="button" onclick="resetCartoonMapZoom()" id="map-zoom-label" title="รีเซ็ตขนาด 100%"
+              class="px-1.5 h-7 sm:h-8 text-[10px] sm:text-[11px] font-cute font-bold text-[#696969] hover:bg-[#F8F9FA] border-x border-[#D3D3D3] cursor-pointer">
+              100%
+            </button>
+            <button type="button" onclick="zoomCartoonMap(0.2)" title="ซูมเข้า"
+              class="w-7 h-7 sm:w-8 sm:h-8 hover:bg-[#D3D3D3] text-gray-700 flex items-center justify-center transition cursor-pointer">
+              <i class="fa-solid fa-magnifying-glass-plus text-[11px]"></i>
+            </button>
+          </div>
+
           <a id="cartoon-map-ext-link" href="https://maps.google.com" target="_blank" rel="noopener noreferrer"
             class="px-2.5 py-1.5 rounded-xl bg-white hover:bg-[#D3D3D3] text-rose-600 border border-[#A9A9A9] text-[11px] font-cute font-bold flex items-center gap-1 transition shadow-sm">
             <i class="fa-solid fa-location-dot"></i>
@@ -1369,6 +1385,28 @@
     let activeMainTab = "regular";
     let externalJobs = [];
     let isStickyMapCollapsed = false;
+    let mapZoomLevel = 1.0;
+
+    function zoomCartoonMap(delta) {
+      mapZoomLevel = Math.min(2.4, Math.max(0.6, Number((mapZoomLevel + delta).toFixed(2))));
+      applyCartoonMapZoom();
+    }
+
+    function resetCartoonMapZoom() {
+      mapZoomLevel = 1.0;
+      applyCartoonMapZoom();
+    }
+
+    function applyCartoonMapZoom() {
+      const canvas = document.getElementById("cartoon-map-canvas");
+      const label = document.getElementById("map-zoom-label");
+      if (canvas) {
+        canvas.style.width = `${Math.round(mapZoomLevel * 100)}%`;
+      }
+      if (label) {
+        label.textContent = `${Math.round(mapZoomLevel * 100)}%`;
+      }
+    }
 
     function toggleStickyMapCollapse() {
       isStickyMapCollapsed = !isStickyMapCollapsed;
@@ -1686,22 +1724,28 @@
         }
 
         if (histTable && histTable.rows) {
+          const cols = histTable.cols || [];
+          let payDateColIdx = cols.findIndex(col => (col.label || "").includes("วันที่จ่าย"));
+          let cycleRangeColIdx = cols.findIndex(col => (col.label || "").includes("รอบวันที่"));
+          if (payDateColIdx === -1) payDateColIdx = 18;
+          if (cycleRangeColIdx === -1) cycleRangeColIdx = 17;
+
           const byPayDate = {};
           const rows = histTable.rows;
           for (let i = 0; i < rows.length; i++) {
             const c = rows[i].c || [];
             const dtIso = parseGvizDate(c[0]);
-            if (!dtIso) continue;
+            const destRaw = c[4]?.v ? String(c[4].v).trim() : "";
+            if (!dtIso || !destRaw || destRaw === "สถานที่ส่ง") continue;
 
-            const payDate = formatPayDateFromGviz(c[19]);
-            const cycleRange = c[18]?.v ? String(c[18].v).trim() : "";
+            const payDate = formatPayDateFromGviz(c[payDateColIdx]) || formatPayDateFromGviz(c[19]);
+            const cycleRange = (c[cycleRangeColIdx]?.v ? String(c[cycleRangeColIdx].v).trim() : "") || (c[18]?.v ? String(c[18].v).trim() : "");
             const mapDist = parseFloat(c[8]?.v) || 0;
             const sumDistCell = parseFloat(c[9]?.v);
             const totalDist = !isNaN(sumDistCell) && sumDistCell > 0 ? sumDistCell : mapDist;
             const fuelVal = parseFloat(c[11]?.v) || parseFloat(c[10]?.v) || 0;
-            const rateVal = parseFloat(c[15]?.v);
-            const isPending = isNaN(rateVal) || rateVal === 0;
-            const noteStr = c[17]?.v ? String(c[17].v).trim() : "";
+            const rateVal = parseFloat(c[15]?.v) || parseFloat(c[14]?.v) || 0;
+            const noteStr = (c[17]?.v ? String(c[17].v).trim() : "") || (c[16]?.v ? String(c[16].v).trim() : "");
             const retMatch = noteStr.match(/\+(\d+)/);
             const returnFee = retMatch ? parseFloat(retMatch[1]) : 0;
 
@@ -1714,7 +1758,7 @@
               driver: c[1]?.v ? String(c[1].v).trim() : "ก้า",
               plate: c[2]?.v ? String(c[2].v).trim() : "ผอ 9836",
               origin: c[3]?.v ? String(c[3].v).trim() : "ตังนำปากช่อง",
-              destinations: c[4]?.v ? String(c[4].v).trim() : "",
+              destinations: destRaw,
               weight: parseFloat(c[5]?.v) || 0,
               stops: parseInt(c[6]?.v, 10) || 1,
               unloader: c[7]?.v ? String(c[7].v).trim() : "ไม่มี",
@@ -1724,12 +1768,19 @@
               mapUrl: c[12]?.v ? String(c[12].v).trim() : "",
               distRange: c[13]?.v ? String(c[13].v).trim() : "-",
               fuelRange: c[14]?.v ? String(c[14].v).trim() : "-",
-              payoutRate: isPending ? 0 : rateVal,
-              note: noteStr,
-              isPending
+              payoutRate: rateVal,
+              note: noteStr || (rateVal === 0 ? "จบเที่ยว (รวมระยะทางกับเที่ยวอื่นในรอบแล้ว)" : ""),
+              isPending: false
             });
           }
-          const newHistoryList = Object.values(byPayDate).reverse();
+          const newHistoryList = Object.values(byPayDate).sort((a, b) => {
+            const pa = a.payDate.split("/");
+            const pb = b.payDate.split("/");
+            if (pa.length === 3 && pb.length === 3) {
+              return new Date(`${pb[2]}-${pb[1]}-${pb[0]}`) - new Date(`${pa[2]}-${pa[1]}-${pa[0]}`);
+            }
+            return 0;
+          });
           if (newHistoryList.length > 0) {
             HISTORY_CYCLES = newHistoryList;
             populateCycleSelector();
