@@ -516,18 +516,18 @@
 
             <div class="grid grid-cols-2 gap-2.5">
               <div class="bg-white rounded-2xl p-2.5 border border-[#D3D3D3]">
-                <p class="text-[11px] text-[#696969]">ช่วงระยะทาง (คอลัมน์ B)</p>
+                <p class="text-[11px] text-[#696969]">ช่วงระยะทาง</p>
                 <p id="calc-dist-range" class="text-sm font-bold text-gray-800 mt-0.5">-</p>
               </div>
               <div class="bg-white rounded-2xl p-2.5 border border-[#D3D3D3]">
-                <p class="text-[11px] text-[#696969]">ช่วงราคาน้ำมัน (คอลัมน์ C)</p>
+                <p class="text-[11px] text-[#696969]">ช่วงราคาน้ำมัน</p>
                 <p id="calc-fuel-range" class="text-sm font-bold text-gray-800 mt-0.5">-</p>
               </div>
             </div>
 
             <div class="grid grid-cols-2 gap-2.5 pt-2 border-t border-[#D3D3D3]">
               <div class="bg-white rounded-2xl p-3 border border-[#D3D3D3]">
-                <p class="text-[11px] text-[#696969]">อัตราจ่ายตามเรท (คอลัมน์ D)</p>
+                <p class="text-[11px] text-[#696969]">อัตราจ่ายตามเรท</p>
                 <div class="flex items-baseline gap-1 mt-0.5">
                   <span id="calc-payout-rate" class="text-lg font-cute font-bold text-gray-800">0.00</span>
                   <span class="text-xs text-[#696969]">บ.</span>
@@ -671,6 +671,8 @@
   <!-- ======================================================================= -->
   <!-- VIEW 2: คำนวณเรทรถ (รับงานนอก - เจ้าของรถขับเอง)                          -->
   <!-- ======================================================================= -->
+  <main id="view-external" class="hidden flex-1 max-w-[1680px] w-full mx-auto px-4 sm:px-6 py-6 space-y-6">
+
   <!-- ล็อกแถวการ์ดสรุปยอดด้านบนไว้ตลอดเวลาที่เลื่อนกรอกตารางคำนวณ -->
     <section class="sticky top-0 z-20 bg-[#C0C0C0]/95 backdrop-blur-md py-2 -mx-3 px-3 sm:-mx-6 sm:px-6 border-b border-[#A9A9A9] shadow-sm">
       <div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3.5">
