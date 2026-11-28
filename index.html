@@ -125,6 +125,12 @@
           <i class="fa-solid fa-calculator text-sm text-amber-300"></i>
           <span>คำนวณเรท (งานนอก)</span>
         </button>
+
+        <button type="button" id="nav-tab-dashboard" onclick="switchMainTab('dashboard')"
+          class="px-3.5 py-1.5 rounded-2xl bg-[#696969] hover:bg-[#808080] text-gray-100 border border-[#A9A9A9]/60 font-cute font-semibold text-xs sm:text-sm flex items-center gap-1.5 transition cursor-pointer">
+          <i class="fa-solid fa-chart-column text-sm text-sky-300"></i>
+          <span>แดชบอร์ดสรุปแต่ละรอบ</span>
+        </button>
       </div>
     </div>
   </header>
@@ -187,90 +193,80 @@
     </section>
 
     <!-- Dashboard Summary Cards (จัดรวมเป็น 3 กรอบหลักตามต้องการ) -->
-    <section aria-label="สรุปยอดรอบที่เลือก" class="grid grid-cols-1 lg:grid-cols-12 gap-3.5 sm:gap-4">
-      
-      <!-- กรอบที่ 1: จำนวนเที่ยววิ่ง + รวมระยะทาง (4 cols) -->
-      <div class="lg:col-span-4 bg-[#F8F9FA] rounded-3xl p-4 sm:p-5 border-2 border-[#C0C0C0] shadow-sm flex flex-col justify-between">
-        <div class="flex items-center justify-between pb-2.5 border-b border-[#D3D3D3]">
-          <span class="text-xs font-cute font-bold text-[#696969]">สรุปจำนวนเที่ยว & ระยะทาง</span>
-          <div class="w-10 h-10 rounded-2xl bg-[#D3D3D3] border border-[#A9A9A9] text-[#696969] flex items-center justify-center shrink-0">
-            <i class="fa-solid fa-route text-xl"></i>
+    <!-- การ์ดสรุปยอดรวมทั้งหมดในกรอบเดียว (ประหยัดพื้นที่บนมือถือ) -->
+    <section aria-label="สรุปยอดรอบที่เลือก" class="bg-[#F8F9FA] rounded-3xl p-4 sm:p-5 border-2 border-[#808080] shadow-md space-y-3">
+      <div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-[#D3D3D3]">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-[#696969] text-emerald-300 flex items-center justify-center shrink-0">
+            <i class="fa-solid fa-chart-pie text-lg"></i>
+          </div>
+          <span class="text-xs sm:text-sm font-cute font-bold text-gray-800">สรุปภาพรวมเที่ยววิ่ง & ยอดเงินรอบนี้</span>
+        </div>
+        <span id="stat-pending-hint" class="hidden text-[11px] text-amber-900 font-cute font-bold bg-amber-200/80 px-2.5 py-0.5 rounded-full border border-amber-400">
+          + รอรวมระยะทาง <span id="stat-pending-count">0</span> เที่ยว
+        </span>
+      </div>
+
+      <!-- แถวตัวเลข 5 ช่องรวมในกรอบเดียว -->
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5">
+        <div class="bg-white rounded-2xl p-2.5 sm:p-3 border border-[#D3D3D3]">
+          <p class="text-[11px] font-semibold text-[#696969]"><i class="fa-solid fa-truck mr-1 text-gray-500"></i>จำนวนเที่ยววิ่ง</p>
+          <div class="mt-0.5 flex items-baseline gap-1">
+            <span id="stat-trips" class="text-xl sm:text-2xl font-cute font-bold text-gray-800">0</span>
+            <span class="text-xs text-[#696969]">เที่ยว</span>
           </div>
         </div>
-        <div class="grid grid-cols-2 gap-3 pt-3">
-          <div class="bg-white rounded-2xl p-3 border border-[#D3D3D3]">
-            <p class="text-[11px] font-semibold text-[#696969]">จำนวนเที่ยววิ่ง</p>
-            <div class="mt-0.5 flex items-baseline gap-1.5">
-              <span id="stat-trips" class="text-2xl sm:text-3xl font-cute font-bold text-gray-800">0</span>
-              <span class="text-xs text-[#696969]">เที่ยว</span>
-            </div>
-            <p id="stat-pending-hint" class="text-[10px] text-amber-700 font-bold mt-0.5 hidden">
-              + รอรวม <span id="stat-pending-count">0</span> เที่ยว
-            </p>
+
+        <div class="bg-white rounded-2xl p-2.5 sm:p-3 border border-[#D3D3D3]">
+          <p class="text-[11px] font-semibold text-[#696969]"><i class="fa-solid fa-route mr-1 text-gray-500"></i>รวมระยะทาง</p>
+          <div class="mt-0.5 flex items-baseline gap-1">
+            <span id="stat-distance" class="text-xl sm:text-2xl font-cute font-bold text-gray-800">0</span>
+            <span class="text-xs text-[#696969]">km</span>
           </div>
-          <div class="bg-white rounded-2xl p-3 border border-[#D3D3D3]">
-            <p class="text-[11px] font-semibold text-[#696969]">รวมระยะทาง</p>
-            <div class="mt-0.5 flex items-baseline gap-1">
-              <span id="stat-distance" class="text-2xl sm:text-3xl font-cute font-bold text-gray-800">0</span>
-              <span class="text-xs text-[#696969]">km</span>
-            </div>
-            <p class="text-[10px] text-[#808080] mt-0.5">ระยะทางคิดเงินรวม</p>
+        </div>
+
+        <div class="bg-white rounded-2xl p-2.5 sm:p-3 border border-[#D3D3D3]">
+          <p class="text-[11px] font-semibold text-[#696969]"><i class="fa-solid fa-coins mr-1 text-gray-500"></i>รวมอัตราจ่าย</p>
+          <div class="mt-0.5 flex items-baseline gap-1">
+            <span id="stat-base-payout" class="text-lg sm:text-xl font-cute font-bold text-gray-800">0.00</span>
+            <span class="text-[11px] text-[#696969]">บ.</span>
+          </div>
+        </div>
+
+        <div class="bg-amber-50 rounded-2xl p-2.5 sm:p-3 border border-amber-200">
+          <p class="text-[11px] font-semibold text-amber-800"><i class="fa-solid fa-box-open mr-1"></i>ค่าขนสินค้ากลับ</p>
+          <div class="mt-0.5 flex items-baseline gap-1">
+            <span id="stat-return-fee" class="text-lg sm:text-xl font-cute font-bold text-amber-700">0.00</span>
+            <span class="text-[11px] text-amber-700">บ.</span>
+          </div>
+        </div>
+
+        <div class="col-span-2 sm:col-span-1 bg-[#696969]/10 rounded-2xl p-2.5 sm:p-3 border-2 border-[#696969]">
+          <p class="text-[11px] font-bold text-gray-800"><i class="fa-solid fa-file-invoice-dollar mr-1"></i>ยอดรวมสุทธิ</p>
+          <div class="mt-0.5 flex items-baseline gap-1">
+            <span id="stat-grand-total" class="text-lg sm:text-xl font-cute font-bold text-gray-900">0.00</span>
+            <span class="text-[11px] text-gray-700">บ.</span>
           </div>
         </div>
       </div>
 
-      <!-- กรอบที่ 2: รวมอัตราจ่าย + รวมค่าขนสินค้ากลับ + ยอดรวมสุทธิ (5 cols) -->
-      <div class="lg:col-span-5 bg-[#F8F9FA] rounded-3xl p-4 sm:p-5 border-2 border-[#808080] shadow-sm flex flex-col justify-between">
-        <div class="flex items-center justify-between pb-2.5 border-b border-[#D3D3D3]">
-          <span class="text-xs font-cute font-bold text-gray-700">สรุปรายได้ก่อนหักส่วนลด (อัตราจ่าย + ขนกลับ)</span>
-          <div class="w-10 h-10 rounded-2xl bg-[#808080] text-white flex items-center justify-center shrink-0">
-            <i class="fa-solid fa-file-invoice-dollar text-xl"></i>
-          </div>
-        </div>
-        <div class="grid grid-cols-3 gap-2 sm:gap-2.5 pt-3">
-          <div class="bg-white rounded-2xl p-2.5 border border-[#D3D3D3]">
-            <p class="text-[11px] font-semibold text-[#696969]">รวมอัตราจ่าย</p>
-            <div class="mt-1 flex items-baseline gap-1">
-              <span id="stat-base-payout" class="text-sm sm:text-lg font-cute font-bold text-gray-800">0.00</span>
-              <span class="text-[10px] text-[#696969]">บ.</span>
-            </div>
-          </div>
-          <div class="bg-amber-50 rounded-2xl p-2.5 border border-amber-200">
-            <p class="text-[11px] font-semibold text-amber-800">ค่าขนสินค้ากลับ</p>
-            <div class="mt-1 flex items-baseline gap-1">
-              <span id="stat-return-fee" class="text-sm sm:text-lg font-cute font-bold text-amber-700">0.00</span>
-              <span class="text-[10px] text-amber-700">บ.</span>
-            </div>
-          </div>
-          <div class="bg-[#696969]/10 rounded-2xl p-2.5 border-2 border-[#696969]">
-            <p class="text-[11px] font-bold text-gray-800">ยอดรวมสุทธิ</p>
-            <div class="mt-1 flex items-baseline gap-1">
-              <span id="stat-grand-total" class="text-sm sm:text-lg font-cute font-bold text-gray-900">0.00</span>
-              <span class="text-[10px] text-gray-700">บ.</span>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- กรอบที่ 3: ยอดเงินจริงที่จะได้รับ (หักส่วนลด 5% แล้วหัก ณ ที่จ่าย 1%) (3 cols) -->
-      <div class="lg:col-span-3 bg-gradient-to-br from-[#696969] to-[#4b5563] rounded-3xl p-4 sm:p-5 border-2 border-emerald-400 shadow-lg text-white flex flex-col justify-between">
-        <div class="flex items-start justify-between gap-2">
-          <div>
-            <p class="text-xs font-cute font-bold text-emerald-300 flex items-center gap-1">
-              ยอดเงินจริงที่จะได้รับ
-            </p>
-            <div class="mt-1 flex items-baseline gap-1">
-              <span id="stat-net-receive" class="text-2xl sm:text-3xl font-cute font-bold text-white tracking-tight">0.00</span>
-              <span class="text-xs text-emerald-200">บ.</span>
-            </div>
-          </div>
-          <div class="w-11 h-11 rounded-2xl bg-emerald-500 text-white flex items-center justify-center shrink-0 shadow-md">
+      <!-- แถบยอดเงินจริงที่จะได้รับด้านล่างสุดของกรอบเดียว -->
+      <div class="bg-gradient-to-r from-[#696969] to-[#4b5563] rounded-2xl p-3 sm:p-3.5 border-2 border-emerald-400 text-white flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5">
+          <div class="w-10 h-10 rounded-xl bg-emerald-500 text-white flex items-center justify-center shrink-0 shadow-sm">
             <i class="fa-solid fa-hand-holding-dollar text-xl"></i>
           </div>
+          <div>
+            <p class="text-xs font-cute font-bold text-emerald-300">ยอดเงินจริงที่จะได้รับ (หลังหักส่วนลด 5% และ ณ ที่จ่าย 1%)</p>
+            <p id="stat-deduction-detail" class="text-[10px] sm:text-[11px] text-gray-200 mt-0.5">
+              หักส่วนลด 5%: -0.00 บ. (เหลือ 0.00 บ.) | หัก ณ ที่จ่าย 1%: -0.00 บ.
+            </p>
+          </div>
         </div>
-        <p id="stat-deduction-detail" class="text-[10px] leading-snug text-gray-200 mt-2 pt-2 border-t border-white/20">
-          หักส่วนลด 5%: -0.00 บ. (เหลือ 0.00 บ.) | หัก ณ ที่จ่าย 1%: -0.00 บ.
-        </p>
+        <div class="flex items-baseline gap-1.5 ml-auto">
+          <span id="stat-net-receive" class="text-2xl sm:text-3xl font-cute font-bold text-white tracking-tight">0.00</span>
+          <span class="text-xs text-emerald-200 font-semibold">บาท</span>
+        </div>
       </div>
     </section>
 
@@ -675,67 +671,67 @@
   <!-- ======================================================================= -->
   <!-- VIEW 2: คำนวณเรทรถ (รับงานนอก - เจ้าของรถขับเอง)                          -->
   <!-- ======================================================================= -->
-  <main id="view-external" class="hidden flex-1 max-w-[1680px] w-full mx-auto px-4 sm:px-6 py-6 space-y-6">
-
-    <!-- Top Banner / Quick Summary Cards สำหรับงานนอก -->
-    <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-      <!-- Card 1: ค่าน้ำมันที่คำนวณได้ -->
-      <div class="bg-[#F8F9FA] rounded-3xl p-5 border-2 border-[#C0C0C0] shadow-sm flex items-center justify-between">
-        <div>
-          <p class="text-xs font-semibold text-[#696969]">ค่าน้ำมันที่คำนวณได้</p>
-          <div class="mt-1 flex items-baseline gap-1.5">
-            <span id="ext-card-fuel" class="text-2xl sm:text-3xl font-cute font-bold text-gray-800">1,188.00</span>
-            <span class="text-xs text-[#696969]">บ.</span>
+  <!-- ล็อกแถวการ์ดสรุปยอดด้านบนไว้ตลอดเวลาที่เลื่อนกรอกตารางคำนวณ -->
+    <section class="sticky top-0 z-20 bg-[#C0C0C0]/95 backdrop-blur-md py-2 -mx-3 px-3 sm:-mx-6 sm:px-6 border-b border-[#A9A9A9] shadow-sm">
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3.5">
+        <!-- Card 1: ค่าน้ำมันที่คำนวณได้ -->
+        <div class="bg-[#F8F9FA] rounded-2xl sm:rounded-3xl p-3 sm:p-4 border-2 border-[#A9A9A9] shadow-sm flex items-center justify-between gap-2">
+          <div>
+            <p class="text-[11px] font-semibold text-[#696969]">ค่าน้ำมันที่คำนวณได้</p>
+            <div class="mt-0.5 flex items-baseline gap-1">
+              <span id="ext-card-fuel" class="text-lg sm:text-2xl font-cute font-bold text-gray-800">1,188.00</span>
+              <span class="text-[11px] text-[#696969]">บ.</span>
+            </div>
+            <p id="ext-card-liters" class="text-[10px] text-[#808080] mt-0.5 hidden sm:block">ใช้น้ำมันประมาณ 30.00 ลิตร</p>
           </div>
-          <p id="ext-card-liters" class="text-[11px] text-[#808080] mt-1">ใช้น้ำมันประมาณ 30.00 ลิตร</p>
-        </div>
-        <div class="w-14 h-14 rounded-2xl bg-[#D3D3D3] border border-[#A9A9A9] text-[#696969] flex items-center justify-center shrink-0">
-          <i class="fa-solid fa-gas-pump text-3xl"></i>
-        </div>
-      </div>
-
-      <!-- Card 2: ต้นทุนรถรวม (ไม่รวมค่าแรง เพราะเจ้าของรถขับเอง) -->
-      <div class="bg-[#F8F9FA] rounded-3xl p-5 border-2 border-[#C0C0C0] shadow-sm flex items-center justify-between">
-        <div>
-          <p class="text-xs font-semibold text-[#696969]">ต้นทุนรถรวม (เจ้าของขับเอง)</p>
-          <div class="mt-1 flex items-baseline gap-1.5">
-            <span id="ext-card-cost" class="text-2xl sm:text-3xl font-cute font-bold text-gray-800">1,688.00</span>
-            <span class="text-xs text-[#696969]">บ.</span>
+          <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-2xl bg-[#D3D3D3] border border-[#A9A9A9] text-[#696969] flex items-center justify-center shrink-0">
+            <i class="fa-solid fa-gas-pump text-lg sm:text-2xl"></i>
           </div>
-          <p class="text-[11px] text-[#808080] mt-1">ค่าน้ำมัน + ค่าสึกหรอ + ค่าทางด่วน</p>
         </div>
-        <div class="w-14 h-14 rounded-2xl bg-[#D3D3D3] border border-[#A9A9A9] text-[#696969] flex items-center justify-center shrink-0">
-          <i class="fa-solid fa-scale-balanced text-3xl"></i>
-        </div>
-      </div>
 
-      <!-- Card 3: ราคาแนะนำเสนอลูกค้า -->
-      <div class="bg-amber-100 rounded-3xl p-5 border-2 border-amber-400 shadow-sm flex items-center justify-between">
-        <div>
-          <p class="text-xs font-cute font-bold text-amber-900">ราคาแนะนำเสนอลูกค้า</p>
-          <div class="mt-1 flex items-baseline gap-1.5">
-            <span id="ext-card-quote" class="text-2xl sm:text-3xl font-cute font-bold text-amber-950">2,200.00</span>
-            <span class="text-xs font-semibold text-amber-800">บ.</span>
+        <!-- Card 2: ต้นทุนรถรวม -->
+        <div class="bg-[#F8F9FA] rounded-2xl sm:rounded-3xl p-3 sm:p-4 border-2 border-[#A9A9A9] shadow-sm flex items-center justify-between gap-2">
+          <div>
+            <p class="text-[11px] font-semibold text-[#696969]">ต้นทุนรถรวม (ขับเอง)</p>
+            <div class="mt-0.5 flex items-baseline gap-1">
+              <span id="ext-card-cost" class="text-lg sm:text-2xl font-cute font-bold text-gray-800">1,688.00</span>
+              <span class="text-[11px] text-[#696969]">บ.</span>
+            </div>
+            <p class="text-[10px] text-[#808080] mt-0.5 hidden sm:block">ค่าน้ำมัน + สึกหรอ + ทางด่วน</p>
           </div>
-          <p id="ext-card-quote-note" class="text-[11px] text-amber-800 mt-1">ปัดขึ้นหลักร้อยอัตโนมัติ (หรือปรับเอง)</p>
+          <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-2xl bg-[#D3D3D3] border border-[#A9A9A9] text-[#696969] flex items-center justify-center shrink-0">
+            <i class="fa-solid fa-scale-balanced text-lg sm:text-2xl"></i>
+          </div>
         </div>
-        <div class="w-14 h-14 rounded-2xl bg-amber-400 text-amber-950 flex items-center justify-center shrink-0 shadow-sm">
-          <i class="fa-solid fa-tags text-3xl"></i>
-        </div>
-      </div>
 
-      <!-- Card 4: กำไร / ค่าแรงคนขับสุทธิ -->
-      <div class="bg-emerald-100 rounded-3xl p-5 border-2 border-emerald-500 shadow-md flex items-center justify-between">
-        <div>
-          <p class="text-xs font-cute font-bold text-emerald-900">กำไร / ค่าแรงคนขับ (สุทธิ)</p>
-          <div class="mt-1 flex items-baseline gap-1.5">
-            <span id="ext-card-net" class="text-2xl sm:text-3xl font-cute font-bold text-emerald-800">700.00</span>
-            <span class="text-xs font-semibold text-emerald-700">บ.</span>
+        <!-- Card 3: ราคาแนะนำเสนอลูกค้า -->
+        <div class="bg-amber-100 rounded-2xl sm:rounded-3xl p-3 sm:p-4 border-2 border-amber-400 shadow-sm flex items-center justify-between gap-2">
+          <div>
+            <p class="text-[11px] font-cute font-bold text-amber-900">ราคาแนะนำเสนอลูกค้า</p>
+            <div class="mt-0.5 flex items-baseline gap-1">
+              <span id="ext-card-quote" class="text-lg sm:text-2xl font-cute font-bold text-amber-950">2,200.00</span>
+              <span class="text-[11px] font-semibold text-amber-800">บ.</span>
+            </div>
+            <p id="ext-card-quote-note" class="text-[10px] text-amber-800 mt-0.5 hidden sm:block">ปัดขึ้นหลักร้อยอัตโนมัติ</p>
           </div>
-          <p class="text-[11px] text-emerald-800 mt-1">ราคาเสนอ - หักค่าน้ำมัน - ค่าใช้จ่ายอื่นๆ</p>
+          <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-2xl bg-amber-400 text-amber-950 flex items-center justify-center shrink-0 shadow-sm">
+            <i class="fa-solid fa-tags text-lg sm:text-2xl"></i>
+          </div>
         </div>
-        <div class="w-14 h-14 rounded-2xl bg-emerald-500 text-white flex items-center justify-center shrink-0 shadow-sm">
-          <i class="fa-solid fa-sack-dollar text-3xl"></i>
+
+        <!-- Card 4: กำไร / ค่าแรงคนขับสุทธิ -->
+        <div class="bg-emerald-100 rounded-2xl sm:rounded-3xl p-3 sm:p-4 border-2 border-emerald-500 shadow-md flex items-center justify-between gap-2">
+          <div>
+            <p class="text-[11px] font-cute font-bold text-emerald-900">กำไร / ค่าแรงสุทธิ</p>
+            <div class="mt-0.5 flex items-baseline gap-1">
+              <span id="ext-card-net" class="text-lg sm:text-2xl font-cute font-bold text-emerald-800">700.00</span>
+              <span class="text-[11px] font-semibold text-emerald-700">บ.</span>
+            </div>
+            <p class="text-[10px] text-emerald-800 mt-0.5 hidden sm:block">ราคาเสนอ - หักค่าน้ำมัน - อื่นๆ</p>
+          </div>
+          <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-2xl bg-emerald-500 text-white flex items-center justify-center shrink-0 shadow-sm">
+            <i class="fa-solid fa-sack-dollar text-lg sm:text-2xl"></i>
+          </div>
         </div>
       </div>
     </section>
@@ -978,6 +974,97 @@
     </div>
   </main>
 
+  <!-- ======================================================================= -->
+  <!-- VIEW 3: แดชบอร์ดสรุปการวิ่งแต่ละรอบ (รอบปัจจุบัน + ประวัติทุกรอบจ่าย)      -->
+  <!-- ======================================================================= -->
+  <main id="view-dashboard" class="hidden flex-1 max-w-[1680px] w-full mx-auto px-3 sm:px-6 py-4 sm:py-6 space-y-5">
+    <!-- การ์ดสรุปยอดสะสมทุกรอบรวมกัน -->
+    <section class="bg-[#F8F9FA] rounded-3xl p-4 sm:p-5 border-2 border-[#808080] shadow-md space-y-3">
+      <div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-[#D3D3D3]">
+        <div class="flex items-center gap-2.5">
+          <div class="w-10 h-10 rounded-xl bg-[#696969] text-sky-300 flex items-center justify-center shrink-0">
+            <i class="fa-solid fa-chart-line text-xl"></i>
+          </div>
+          <div>
+            <h2 class="text-sm sm:text-base font-cute font-bold text-gray-800">แดชบอร์ดสรุปยอดการวิ่งรถแต่ละรอบ</h2>
+            <p class="text-[11px] text-[#696969]">เปรียบเทียบจำนวนเที่ยว ระยะทาง ยอดสุทธิ และยอดเงินจริงที่ได้รับแยกตามรอบวันที่จ่าย</p>
+          </div>
+        </div>
+        <button type="button" onclick="exportDashboardSummaryToExcel()"
+          class="px-3.5 py-2 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-cute font-bold flex items-center gap-1.5 shadow-sm transition cursor-pointer">
+          <i class="fa-solid fa-file-excel"></i>
+          <span>ส่งออกสรุปทุกรอบ (.xlsx)</span>
+        </button>
+      </div>
+
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+        <div class="bg-white rounded-2xl p-3.5 border border-[#D3D3D3]">
+          <p class="text-[11px] font-semibold text-[#696969]">จำนวนรอบทั้งหมด</p>
+          <div class="mt-1 flex items-baseline gap-1.5">
+            <span id="dash-total-cycles" class="text-2xl font-cute font-bold text-gray-800">0</span>
+            <span class="text-xs text-[#696969]">รอบ</span>
+          </div>
+        </div>
+        <div class="bg-white rounded-2xl p-3.5 border border-[#D3D3D3]">
+          <p class="text-[11px] font-semibold text-[#696969]">เที่ยววิ่งสะสมทั้งหมด</p>
+          <div class="mt-1 flex items-baseline gap-1.5">
+            <span id="dash-total-trips" class="text-2xl font-cute font-bold text-gray-800">0</span>
+            <span class="text-xs text-[#696969]">เที่ยว</span>
+          </div>
+        </div>
+        <div class="bg-white rounded-2xl p-3.5 border border-[#D3D3D3]">
+          <p class="text-[11px] font-semibold text-[#696969]">ระยะทางสะสมรวม</p>
+          <div class="mt-1 flex items-baseline gap-1.5">
+            <span id="dash-total-km" class="text-2xl font-cute font-bold text-gray-800">0</span>
+            <span class="text-xs text-[#696969]">km</span>
+          </div>
+        </div>
+        <div class="bg-emerald-50 rounded-2xl p-3.5 border-2 border-emerald-400">
+          <p class="text-[11px] font-cute font-bold text-emerald-900">ยอดเงินจริงได้รับสะสมรวม</p>
+          <div class="mt-1 flex items-baseline gap-1.5">
+            <span id="dash-total-net" class="text-xl sm:text-2xl font-cute font-bold text-emerald-700">0.00</span>
+            <span class="text-xs font-semibold text-emerald-700">บ.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- กราฟแท่งเปรียบเทียบยอดรับจริงแต่ละรอบ -->
+    <section class="bg-[#F8F9FA] rounded-3xl p-4 sm:p-5 border-2 border-[#C0C0C0] shadow-md">
+      <h3 class="text-xs sm:text-sm font-cute font-bold text-gray-800 mb-3 flex items-center gap-2">
+        <i class="fa-solid fa-chart-simple text-emerald-600"></i>
+        <span>กราฟเปรียบเทียบยอดเงินจริงที่จะได้รับในแต่ละรอบ (บาท)</span>
+      </h3>
+      <div id="dash-bar-chart" class="space-y-2.5"></div>
+    </section>
+
+    <!-- ตารางสรุปรายละเอียดแยกตามรอบวันที่จ่าย -->
+    <section class="bg-[#F8F9FA] rounded-3xl border-2 border-[#C0C0C0] shadow-xl overflow-hidden">
+      <div class="px-5 py-3.5 bg-[#D3D3D3]/60 border-b border-[#C0C0C0] flex items-center justify-between">
+        <h3 class="text-sm sm:text-base font-cute font-bold text-gray-800">ตารางสรุปยอดเงินแต่ละรอบ (คลิกที่รอบเพื่อเปิดดูรายการเที่ยววิ่ง)</h3>
+      </div>
+      <div class="overflow-x-auto bg-white">
+        <table class="w-full text-left border-collapse">
+          <thead>
+            <tr class="bg-[#696969] text-white text-[11px] font-cute uppercase">
+              <th class="py-3 px-3.5 whitespace-nowrap">วันที่จ่าย / รอบวิ่ง</th>
+              <th class="py-3 px-3 text-center whitespace-nowrap">จำนวนเที่ยว</th>
+              <th class="py-3 px-3 text-right whitespace-nowrap">ระยะทาง (km)</th>
+              <th class="py-3 px-3 text-right whitespace-nowrap">อัตราจ่าย</th>
+              <th class="py-3 px-3 text-right whitespace-nowrap">ขนกลับ</th>
+              <th class="py-3 px-3 text-right whitespace-nowrap">ยอดรวมสุทธิ</th>
+              <th class="py-3 px-3 text-right whitespace-nowrap">หัก 5%</th>
+              <th class="py-3 px-3 text-right whitespace-nowrap">หัก 1%</th>
+              <th class="py-3 px-3.5 text-right whitespace-nowrap">ยอดเงินจริงได้รับ</th>
+              <th class="py-3 px-3 text-center whitespace-nowrap">ดูข้อมูล</th>
+            </tr>
+          </thead>
+          <tbody id="dash-cycles-tbody" class="divide-y divide-[#D3D3D3] text-xs sm:text-sm"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+  
   <!-- ======================================================================= -->
   <!-- MODAL 1: รวมระยะทางเที่ยววิ่งที่ค้างอยู่                                  -->
   <!-- ======================================================================= -->
@@ -1510,20 +1597,158 @@
       activeMainTab = tabName;
       const viewReg = document.getElementById("view-regular");
       const viewExt = document.getElementById("view-external");
+      const viewDash = document.getElementById("view-dashboard");
       const tabReg = document.getElementById("nav-tab-regular");
       const tabExt = document.getElementById("nav-tab-external");
+      const tabDash = document.getElementById("nav-tab-dashboard");
+
+      const activeBtnCls = "px-3.5 py-1.5 rounded-2xl bg-white text-gray-900 font-cute font-bold text-xs sm:text-sm flex items-center gap-1.5 shadow-sm transition cursor-pointer";
+      const inactiveBtnCls = "px-3.5 py-1.5 rounded-2xl bg-[#696969] hover:bg-[#808080] text-gray-100 border border-[#A9A9A9]/60 font-cute font-semibold text-xs sm:text-sm flex items-center gap-1.5 transition cursor-pointer";
+
+      viewReg.classList.add("hidden");
+      viewExt.classList.add("hidden");
+      viewDash.classList.add("hidden");
+      tabReg.className = inactiveBtnCls;
+      tabExt.className = inactiveBtnCls;
+      tabDash.className = inactiveBtnCls;
 
       if (tabName === "regular") {
         viewReg.classList.remove("hidden");
-        viewExt.classList.add("hidden");
-        tabReg.className = "px-3 py-1.5 rounded-xl bg-white text-gray-900 font-cute font-bold text-xs flex items-center gap-1.5 shadow-sm transition cursor-pointer whitespace-nowrap";
-        tabExt.className = "px-3 py-1.5 rounded-xl bg-[#696969] hover:bg-[#808080] text-gray-100 border border-[#A9A9A9]/60 font-cute font-semibold text-xs flex items-center gap-1.5 transition cursor-pointer whitespace-nowrap";
-      } else {
-        viewReg.classList.add("hidden");
+        tabReg.className = activeBtnCls;
+      } else if (tabName === "external") {
         viewExt.classList.remove("hidden");
-        tabExt.className = "px-3 py-1.5 rounded-xl bg-white text-gray-900 font-cute font-bold text-xs flex items-center gap-1.5 shadow-sm transition cursor-pointer whitespace-nowrap";
-        tabReg.className = "px-3 py-1.5 rounded-xl bg-[#696969] hover:bg-[#808080] text-gray-100 border border-[#A9A9A9]/60 font-cute font-semibold text-xs flex items-center gap-1.5 transition cursor-pointer whitespace-nowrap";
+        tabExt.className = activeBtnCls;
         calculateExternalRate(false);
+      } else if (tabName === "dashboard") {
+        viewDash.classList.remove("hidden");
+        tabDash.className = activeBtnCls;
+        renderCyclesDashboard();
+      }
+    }
+
+    function computeCycleStats(tripsList) {
+      const counted = tripsList.filter(t => !t.isPending);
+      const tripCount = counted.length;
+      const totalKm = counted.reduce((s, t) => s + (Number(t.distance) || 0), 0);
+      const baseRate = counted.reduce((s, t) => s + (Number(t.payoutRate) || 0), 0);
+      const returnFee = tripsList.reduce((s, t) => s + (Number(t.returnFee) || 0), 0);
+      const gross = baseRate + returnFee;
+      const disc5 = Math.round(gross * 0.05 * 100) / 100;
+      const after5 = Math.round((gross - disc5) * 100) / 100;
+      const wht1 = Math.round(after5 * 0.01 * 100) / 100;
+      const net = Math.round((after5 - wht1) * 100) / 100;
+      return { tripCount, totalKm, baseRate, returnFee, gross, disc5, after5, wht1, net };
+    }
+
+    function getAllCyclesSummaryData() {
+      return [
+        {
+          cycleId: "CURRENT",
+          payDate: "รอบปัจจุบัน (ยังไม่จ่าย)",
+          cycleRange: "รอบวิ่งปัจจุบัน",
+          isCurrent: true,
+          ...computeCycleStats(currentTrips)
+        },
+        ...HISTORY_CYCLES.map(c => ({
+          cycleId: c.payDate,
+          payDate: `จ่าย ${c.payDate}`,
+          cycleRange: c.cycleRange || "-",
+          isCurrent: false,
+          ...computeCycleStats(c.trips)
+        }))
+      ];
+    }
+
+    function openCycleFromDashboard(cycleId) {
+      selectedCycleId = cycleId;
+      const sel = document.getElementById("cycle-selector");
+      if (sel) sel.value = cycleId;
+      switchMainTab("regular");
+      renderAll();
+    }
+
+    function renderCyclesDashboard() {
+      const summaries = getAllCyclesSummaryData();
+      const totalCycles = summaries.length;
+      const totalTrips = summaries.reduce((s, x) => s + x.tripCount, 0);
+      const totalKm = summaries.reduce((s, x) => s + x.totalKm, 0);
+      const totalNet = summaries.reduce((s, x) => s + x.net, 0);
+
+      document.getElementById("dash-total-cycles").textContent = totalCycles.toLocaleString("th-TH");
+      document.getElementById("dash-total-trips").textContent = totalTrips.toLocaleString("th-TH");
+      document.getElementById("dash-total-km").textContent = totalKm.toLocaleString("th-TH", { maximumFractionDigits: 1 });
+      document.getElementById("dash-total-net").textContent = totalNet.toLocaleString("th-TH", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+      const maxNet = Math.max(...summaries.map(s => s.net), 1);
+      const chartEl = document.getElementById("dash-bar-chart");
+      chartEl.innerHTML = summaries.map(s => {
+        const pct = Math.max(4, Math.round((s.net / maxNet) * 100));
+        const barColor = s.isCurrent ? "bg-amber-500" : "bg-emerald-500";
+        return `
+          <div class="bg-white rounded-2xl p-2.5 border border-[#D3D3D3] space-y-1">
+            <div class="flex items-center justify-between text-xs">
+              <span class="font-cute font-bold text-gray-800">${escapeHTML(s.payDate)} <span class="font-sans font-normal text-[11px] text-[#696969]">(${s.tripCount} เที่ยว • ${s.totalKm.toLocaleString("th-TH")} km)</span></span>
+              <span class="font-cute font-bold text-emerald-700">${s.net.toLocaleString("th-TH", { minimumFractionDigits: 2 })} บ.</span>
+            </div>
+            <div class="w-full h-3 bg-[#D3D3D3]/60 rounded-full overflow-hidden">
+              <div class="${barColor} h-full rounded-full transition-all duration-300" style="width: ${pct}%"></div>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      const tbody = document.getElementById("dash-cycles-tbody");
+      tbody.innerHTML = summaries.map(s => `
+        <tr class="${s.isCurrent ? "bg-amber-50/60" : "hover:bg-[#F8F9FA]"} transition">
+          <td class="py-3 px-3.5 whitespace-nowrap">
+            <div class="font-cute font-bold text-gray-800">${escapeHTML(s.payDate)}</div>
+            <div class="text-[11px] text-[#696969]">${escapeHTML(s.cycleRange)}</div>
+          </td>
+          <td class="py-3 px-3 text-center font-bold text-gray-800">${s.tripCount}</td>
+          <td class="py-3 px-3 text-right text-gray-700">${s.totalKm.toLocaleString("th-TH")}</td>
+          <td class="py-3 px-3 text-right text-gray-800">${s.baseRate.toLocaleString("th-TH", { minimumFractionDigits: 2 })}</td>
+          <td class="py-3 px-3 text-right text-amber-700 font-semibold">${s.returnFee.toLocaleString("th-TH", { minimumFractionDigits: 2 })}</td>
+          <td class="py-3 px-3 text-right font-bold text-gray-900">${s.gross.toLocaleString("th-TH", { minimumFractionDigits: 2 })}</td>
+          <td class="py-3 px-3 text-right text-rose-600 text-xs">-${s.disc5.toLocaleString("th-TH", { minimumFractionDigits: 2 })}</td>
+          <td class="py-3 px-3 text-right text-rose-600 text-xs">-${s.wht1.toLocaleString("th-TH", { minimumFractionDigits: 2 })}</td>
+          <td class="py-3 px-3.5 text-right font-cute font-bold text-emerald-700 text-sm">${s.net.toLocaleString("th-TH", { minimumFractionDigits: 2 })}</td>
+          <td class="py-3 px-3 text-center whitespace-nowrap">
+            <button type="button" onclick="openCycleFromDashboard('${escapeHTML(s.cycleId)}')"
+              class="px-3 py-1 rounded-xl bg-[#696969] hover:bg-gray-800 text-white text-[11px] font-cute font-bold cursor-pointer">
+              เปิดดู
+            </button>
+          </td>
+        </tr>
+      `).join("");
+    }
+
+    function exportDashboardSummaryToExcel() {
+      try {
+        const summaries = getAllCyclesSummaryData();
+        const rows = summaries.map(s => ({
+          "วันที่จ่าย": s.payDate,
+          "รอบวิ่งวันที่": s.cycleRange,
+          "จำนวนเที่ยว": s.tripCount,
+          "รวมระยะทาง (km)": s.totalKm,
+          "รวมอัตราจ่าย (บาท)": s.baseRate,
+          "ค่าขนสินค้ากลับ (บาท)": s.returnFee,
+          "ยอดรวมสุทธิ (บาท)": s.gross,
+          "หักส่วนลด 5% (บาท)": s.disc5,
+          "คงเหลือหลังหัก 5% (บาท)": s.after5,
+          "หัก ณ ที่จ่าย 1% (บาท)": s.wht1,
+          "ยอดเงินจริงที่จะได้รับ (บาท)": s.net
+        }));
+        const ws = XLSX.utils.json_to_sheet(rows);
+        ws["!cols"] = [
+          { wch: 24 }, { wch: 20 }, { wch: 14 }, { wch: 18 }, { wch: 18 },
+          { wch: 18 }, { wch: 18 }, { wch: 18 }, { wch: 20 }, { wch: 18 }, { wch: 22 }
+        ];
+        const wb = XLSX.utils.book_new();
+        XLSX.utils.book_append_sheet(wb, ws, "สรุปแต่ละรอบ");
+        XLSX.writeFile(wb, `แดชบอร์ดสรุปการวิ่งแต่ละรอบ_${new Date().toISOString().slice(0, 10)}.xlsx`);
+        showToast("ส่งออกสรุปแต่ละรอบเป็น Excel เรียบร้อยแล้ว", "success");
+      } catch (e) {
+        showToast("เกิดข้อผิดพลาดในการส่งออก Excel", "error");
       }
     }
 
