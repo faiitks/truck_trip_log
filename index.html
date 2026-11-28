@@ -39,7 +39,7 @@
       color: #1f2937;
     }
     .font-cute {
-      font-family: 'Mali', 'Prompt', sans-serif;
+      font-family: 'Mali', 'Prompt', 'sans-serif';
     }
     ::-webkit-scrollbar {
       width: 8px;
@@ -67,61 +67,63 @@
   <!-- Toast Notification -->
   <div id="toast-container" class="fixed top-4 right-4 z-50 flex flex-col gap-2 pointer-events-none"></div>
 
-  <!-- Top Header -->
-  <header class="sticky top-0 z-30 bg-[#696969] text-white border-b-2 border-[#A9A9A9] shadow-md">
-    <div class="max-w-[1680px] mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
-      <!-- Brand -->
-      <div class="flex items-center gap-3.5">
-        <div class="w-14 h-14 rounded-2xl bg-[#808080] border-2 border-[#C0C0C0] flex items-center justify-center shadow-inner shrink-0">
-          <i class="fa-solid fa-truck-fast text-3xl text-emerald-300"></i>
+  <!-- Top Header (ปรับให้กะทัดรัดบนมือถือ และไม่ล็อกค้างเพื่อคืนพื้นที่หน้าจอให้แผนที่) -->
+  <header class="bg-[#696969] text-white border-b border-[#A9A9A9] shadow-sm">
+    <div class="max-w-[1680px] mx-auto px-3 sm:px-6 py-2 sm:py-3 flex items-center justify-between gap-2">
+      <!-- Brand (ย่อให้กระชับ) -->
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-9 h-9 sm:w-11 sm:h-11 rounded-xl bg-[#808080] border border-[#C0C0C0] flex items-center justify-center shadow-inner shrink-0">
+          <i class="fa-solid fa-truck-fast text-lg sm:text-2xl text-emerald-300"></i>
         </div>
-        <div>
-          <h1 class="text-lg sm:text-xl font-cute font-bold tracking-tight text-white flex items-center gap-2">
-            บันทึกการวิ่งรถ & คำนวณอัตราจ่าย
-            <span class="hidden sm:inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-sans font-semibold bg-emerald-500/25 text-emerald-200 border border-emerald-400/40">
-              รถ 4 ล้อ บรรทุก 3 ตัน
+        <div class="min-w-0">
+          <h1 class="text-sm sm:text-lg font-cute font-bold tracking-tight text-white truncate flex items-center gap-1.5">
+            บันทึกการวิ่งรถ
+            <span class="hidden md:inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-sans font-semibold bg-emerald-500/25 text-emerald-200 border border-emerald-400/40">
+              รถ 4 ล้อ 3 ตัน
             </span>
           </h1>
-          <p class="text-xs text-gray-200 mt-0.5">
-            คนขับ: <strong class="text-white">ก้า</strong> • ทะเบียน: <strong class="text-white">ผอ 9836</strong> • ต้นทางหลัก: <strong class="text-white">ตังนำปากช่อง</strong>
+          <p class="text-[10px] sm:text-xs text-gray-200 truncate">
+            <strong class="text-white">ก้า</strong> • <strong class="text-white">ผอ 9836</strong> • ตังนำปากช่อง
           </p>
         </div>
       </div>
 
-      <!-- Right Actions -->
-      <div class="flex flex-wrap items-center gap-2">
-        <button type="button" onclick="openSheetSyncModal()" class="px-4 py-2.5 rounded-2xl bg-sky-600 hover:bg-sky-700 text-white border border-sky-400 text-xs sm:text-sm font-cute font-bold flex items-center gap-2 transition cursor-pointer shadow-sm">
-          <i class="fa-solid fa-cloud-arrow-down text-lg text-sky-200"></i>
-          <span>ซิงค์ Google Sheet</span>
-          <span id="gsheet-status-dot" class="w-2.5 h-2.5 rounded-full bg-amber-300 animate-pulse" title="สถานะการเชื่อมต่อ"></span>
+      <!-- Right Actions (ปุ่มไอคอนขนาดกะทัดรัดบนมือถือ) -->
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button type="button" onclick="openSheetSyncModal()" title="ซิงค์ Google Sheet"
+          class="px-2.5 py-1.5 sm:px-3.5 sm:py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white border border-sky-400 text-xs font-cute font-bold flex items-center gap-1.5 transition cursor-pointer shadow-sm">
+          <i class="fa-solid fa-cloud-arrow-down text-sm text-sky-200"></i>
+          <span class="hidden sm:inline">ซิงค์ชีท</span>
+          <span id="gsheet-status-dot" class="w-2 h-2 rounded-full bg-amber-300 animate-pulse"></span>
         </button>
 
-        <button type="button" onclick="openRateModal()" class="px-4 py-2.5 rounded-2xl bg-[#808080] hover:bg-[#A9A9A9] text-white border border-[#C0C0C0] text-xs sm:text-sm font-cute font-semibold flex items-center gap-2 transition cursor-pointer shadow-sm">
-          <i class="fa-solid fa-table-list text-lg text-emerald-300"></i>
-          <span>ตารางอัตราค่าขนส่ง (Data)</span>
+        <button type="button" onclick="openRateModal()" title="ตารางอัตราค่าขนส่ง (Data)"
+          class="px-2.5 py-1.5 sm:px-3.5 sm:py-2 rounded-xl bg-[#808080] hover:bg-[#A9A9A9] text-white border border-[#C0C0C0] text-xs font-cute font-semibold flex items-center gap-1.5 transition cursor-pointer shadow-sm">
+          <i class="fa-solid fa-table-list text-sm text-emerald-300"></i>
+          <span class="hidden sm:inline">เรท Data</span>
         </button>
 
-        <button type="button" id="btn-header-export" onclick="exportActiveCycleToExcel()" class="px-4 py-2.5 rounded-2xl bg-emerald-500 hover:bg-emerald-600 text-white text-xs sm:text-sm font-cute font-bold flex items-center gap-2 shadow-sm transition cursor-pointer">
-          <i class="fa-solid fa-file-excel text-lg"></i>
-          <span>ส่งออก Excel (.xlsx)</span>
+        <button type="button" id="btn-header-export" onclick="exportActiveCycleToExcel()" title="ส่งออก Excel (.xlsx)"
+          class="px-2.5 py-1.5 sm:px-3.5 sm:py-2 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white text-xs font-cute font-bold flex items-center gap-1.5 shadow-sm transition cursor-pointer">
+          <i class="fa-solid fa-file-excel text-sm"></i>
+          <span class="hidden sm:inline">Excel</span>
         </button>
       </div>
     </div>
 
-    <!-- Main Mode Switcher Bar (งานประจำ vs คำนวณเรทรถรับงานนอก) -->
-    <div class="bg-[#5a5a5a] border-t border-[#A9A9A9]/50">
-      <div class="max-w-[1680px] mx-auto px-4 sm:px-6 py-2 flex flex-wrap items-center gap-2">
+    <!-- Main Mode Switcher Bar (แบบแถวเดียวกระชับ) -->
+    <div class="bg-[#5a5a5a] border-t border-[#A9A9A9]/40">
+      <div class="max-w-[1680px] mx-auto px-3 sm:px-6 py-1.5 flex items-center gap-1.5 overflow-x-auto">
         <button type="button" id="nav-tab-regular" onclick="switchMainTab('regular')"
-          class="px-4 py-2 rounded-2xl bg-white text-gray-900 font-cute font-bold text-xs sm:text-sm flex items-center gap-2 shadow-sm transition cursor-pointer">
-          <i class="fa-solid fa-clipboard-list text-base text-emerald-600"></i>
-          <span>บันทึกการวิ่งรถ (งานประจำ)</span>
+          class="px-3 py-1.5 rounded-xl bg-white text-gray-900 font-cute font-bold text-xs flex items-center gap-1.5 shadow-sm transition cursor-pointer whitespace-nowrap">
+          <i class="fa-solid fa-clipboard-list text-sm text-emerald-600"></i>
+          <span>งานประจำ</span>
         </button>
 
         <button type="button" id="nav-tab-external" onclick="switchMainTab('external')"
-          class="px-4 py-2 rounded-2xl bg-[#696969] hover:bg-[#808080] text-gray-100 border border-[#A9A9A9]/60 font-cute font-semibold text-xs sm:text-sm flex items-center gap-2 transition cursor-pointer">
-          <i class="fa-solid fa-calculator text-base text-amber-300"></i>
-          <span>คำนวณเรทรถ (รับงานนอก)</span>
-          <span class="px-2 py-0.5 rounded-full text-[10px] font-sans font-bold bg-amber-400 text-gray-900">ใหม่</span>
+          class="px-3 py-1.5 rounded-xl bg-[#696969] hover:bg-[#808080] text-gray-100 border border-[#A9A9A9]/60 font-cute font-semibold text-xs flex items-center gap-1.5 transition cursor-pointer whitespace-nowrap">
+          <i class="fa-solid fa-calculator text-sm text-amber-300"></i>
+          <span>คำนวณเรท (งานนอก)</span>
         </button>
       </div>
     </div>
@@ -130,17 +132,53 @@
   <!-- ======================================================================= -->
   <!-- VIEW 1: บันทึกการวิ่งรถ (งานประจำ)                                        -->
   <!-- ======================================================================= -->
-  <main id="view-regular" class="flex-1 max-w-[1680px] w-full mx-auto px-4 sm:px-6 py-6 space-y-6">
+  <main id="view-regular" class="flex-1 max-w-[1680px] w-full mx-auto px-3 sm:px-6 py-4 sm:py-6 space-y-4 sm:space-y-6">
+
+    <!-- STICKY CARTOON ROUTE MAP WIDGET (ล็อกอยู่ด้านบนสุดตอนเลื่อนหน้าจอ และพับย่อ/ขยายได้บนมือถือ) -->
+    <section id="sticky-map-section" class="sticky top-0 z-20 bg-[#F8F9FA]/95 backdrop-blur-md rounded-2xl sm:rounded-3xl border-2 border-[#A9A9A9] shadow-lg overflow-hidden transition-all">
+      <div class="px-3.5 sm:px-5 py-2 sm:py-2.5 bg-[#D3D3D3]/90 border-b border-[#C0C0C0] flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2 min-w-0">
+          <div class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-[#696969] text-emerald-300 flex items-center justify-center shadow-sm shrink-0">
+            <i class="fa-solid fa-map-location-dot text-base sm:text-lg"></i>
+          </div>
+          <div class="min-w-0">
+            <h3 class="text-xs sm:text-sm font-cute font-bold text-gray-800 flex items-center gap-1.5 truncate">
+              <span>เส้นทางจำลอง</span>
+              <span id="cartoon-map-badge" class="text-[10px] font-sans font-semibold px-2 py-0.5 rounded-full bg-white text-[#696969] border border-[#A9A9A9] truncate">
+                ล่าสุด
+              </span>
+            </h3>
+            <p id="cartoon-map-subtitle" class="text-[10px] sm:text-[11px] text-[#696969] truncate">คลิก "ดูเส้นทาง" หรือพิมพ์ในฟอร์ม</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <a id="cartoon-map-ext-link" href="https://maps.google.com" target="_blank" rel="noopener noreferrer"
+            class="px-2.5 py-1.5 rounded-xl bg-white hover:bg-[#D3D3D3] text-rose-600 border border-[#A9A9A9] text-[11px] font-cute font-bold flex items-center gap-1 transition shadow-sm">
+            <i class="fa-solid fa-location-dot"></i>
+            <span class="hidden sm:inline">เปิด Google Map</span>
+            <span class="sm:hidden">Map</span>
+          </a>
+          <button type="button" onclick="toggleStickyMapCollapse()" id="btn-toggle-map" title="ย่อ/ขยายแผนที่"
+            class="w-8 h-8 rounded-xl bg-[#696969] hover:bg-[#555555] text-white flex items-center justify-center transition cursor-pointer shadow-sm">
+            <i id="icon-toggle-map" class="fa-solid fa-chevron-up text-xs"></i>
+          </button>
+        </div>
+      </div>
+      <!-- พื้นที่วาด SVG แผนที่การ์ตูน (จำกัดความสูงบนมือถือและเลื่อนดูได้ เพื่อไม่ให้บังฟอร์มด้านล่าง) -->
+      <div id="cartoon-map-wrapper" class="transition-all duration-200 max-h-[165px] sm:max-h-[260px] overflow-y-auto bg-gradient-to-b from-[#e8f4ea] via-[#f1f5f9] to-[#e2e8f0] p-1.5 sm:p-2">
+        <div id="cartoon-map-canvas" class="w-full"></div>
+      </div>
+    </section>
 
     <!-- Dashboard Summary Cards (จัดรวมเป็น 3 กรอบหลักตามต้องการ) -->
-    <section aria-label="สรุปยอดรอบที่เลือก" class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+    <section aria-label="สรุปยอดรอบที่เลือก" class="grid grid-cols-1 lg:grid-cols-12 gap-3.5 sm:gap-4">
       
       <!-- กรอบที่ 1: จำนวนเที่ยววิ่ง + รวมระยะทาง (4 cols) -->
-      <div class="lg:col-span-4 bg-[#F8F9FA] rounded-3xl p-5 border-2 border-[#C0C0C0] shadow-sm flex flex-col justify-between">
-        <div class="flex items-center justify-between pb-3 border-b border-[#D3D3D3]">
+      <div class="lg:col-span-4 bg-[#F8F9FA] rounded-3xl p-4 sm:p-5 border-2 border-[#C0C0C0] shadow-sm flex flex-col justify-between">
+        <div class="flex items-center justify-between pb-2.5 border-b border-[#D3D3D3]">
           <span class="text-xs font-cute font-bold text-[#696969]">สรุปจำนวนเที่ยว & ระยะทาง</span>
-          <div class="w-11 h-11 rounded-2xl bg-[#D3D3D3] border border-[#A9A9A9] text-[#696969] flex items-center justify-center shrink-0">
-            <i class="fa-solid fa-route text-2xl"></i>
+          <div class="w-10 h-10 rounded-2xl bg-[#D3D3D3] border border-[#A9A9A9] text-[#696969] flex items-center justify-center shrink-0">
+            <i class="fa-solid fa-route text-xl"></i>
           </div>
         </div>
         <div class="grid grid-cols-2 gap-3 pt-3">
@@ -166,32 +204,32 @@
       </div>
 
       <!-- กรอบที่ 2: รวมอัตราจ่าย + รวมค่าขนสินค้ากลับ + ยอดรวมสุทธิ (5 cols) -->
-      <div class="lg:col-span-5 bg-[#F8F9FA] rounded-3xl p-5 border-2 border-[#808080] shadow-sm flex flex-col justify-between">
-        <div class="flex items-center justify-between pb-3 border-b border-[#D3D3D3]">
+      <div class="lg:col-span-5 bg-[#F8F9FA] rounded-3xl p-4 sm:p-5 border-2 border-[#808080] shadow-sm flex flex-col justify-between">
+        <div class="flex items-center justify-between pb-2.5 border-b border-[#D3D3D3]">
           <span class="text-xs font-cute font-bold text-gray-700">สรุปรายได้ก่อนหักส่วนลด (อัตราจ่าย + ขนกลับ)</span>
-          <div class="w-11 h-11 rounded-2xl bg-[#808080] text-white flex items-center justify-center shrink-0">
-            <i class="fa-solid fa-file-invoice-dollar text-2xl"></i>
+          <div class="w-10 h-10 rounded-2xl bg-[#808080] text-white flex items-center justify-center shrink-0">
+            <i class="fa-solid fa-file-invoice-dollar text-xl"></i>
           </div>
         </div>
-        <div class="grid grid-cols-3 gap-2.5 pt-3">
+        <div class="grid grid-cols-3 gap-2 sm:gap-2.5 pt-3">
           <div class="bg-white rounded-2xl p-2.5 border border-[#D3D3D3]">
             <p class="text-[11px] font-semibold text-[#696969]">รวมอัตราจ่าย</p>
             <div class="mt-1 flex items-baseline gap-1">
-              <span id="stat-base-payout" class="text-base sm:text-lg font-cute font-bold text-gray-800">0.00</span>
+              <span id="stat-base-payout" class="text-sm sm:text-lg font-cute font-bold text-gray-800">0.00</span>
               <span class="text-[10px] text-[#696969]">บ.</span>
             </div>
           </div>
           <div class="bg-amber-50 rounded-2xl p-2.5 border border-amber-200">
             <p class="text-[11px] font-semibold text-amber-800">ค่าขนสินค้ากลับ</p>
             <div class="mt-1 flex items-baseline gap-1">
-              <span id="stat-return-fee" class="text-base sm:text-lg font-cute font-bold text-amber-700">0.00</span>
+              <span id="stat-return-fee" class="text-sm sm:text-lg font-cute font-bold text-amber-700">0.00</span>
               <span class="text-[10px] text-amber-700">บ.</span>
             </div>
           </div>
           <div class="bg-[#696969]/10 rounded-2xl p-2.5 border-2 border-[#696969]">
             <p class="text-[11px] font-bold text-gray-800">ยอดรวมสุทธิ</p>
             <div class="mt-1 flex items-baseline gap-1">
-              <span id="stat-grand-total" class="text-base sm:text-lg font-cute font-bold text-gray-900">0.00</span>
+              <span id="stat-grand-total" class="text-sm sm:text-lg font-cute font-bold text-gray-900">0.00</span>
               <span class="text-[10px] text-gray-700">บ.</span>
             </div>
           </div>
@@ -199,7 +237,7 @@
       </div>
 
       <!-- กรอบที่ 3: ยอดเงินจริงที่จะได้รับ (หักส่วนลด 5% แล้วหัก ณ ที่จ่าย 1%) (3 cols) -->
-      <div class="lg:col-span-3 bg-gradient-to-br from-[#696969] to-[#4b5563] rounded-3xl p-5 border-2 border-emerald-400 shadow-lg text-white flex flex-col justify-between">
+      <div class="lg:col-span-3 bg-gradient-to-br from-[#696969] to-[#4b5563] rounded-3xl p-4 sm:p-5 border-2 border-emerald-400 shadow-lg text-white flex flex-col justify-between">
         <div class="flex items-start justify-between gap-2">
           <div>
             <p class="text-xs font-cute font-bold text-emerald-300 flex items-center gap-1">
@@ -210,8 +248,8 @@
               <span class="text-xs text-emerald-200">บ.</span>
             </div>
           </div>
-          <div class="w-12 h-12 rounded-2xl bg-emerald-500 text-white flex items-center justify-center shrink-0 shadow-md">
-            <i class="fa-solid fa-hand-holding-dollar text-2xl"></i>
+          <div class="w-11 h-11 rounded-2xl bg-emerald-500 text-white flex items-center justify-center shrink-0 shadow-md">
+            <i class="fa-solid fa-hand-holding-dollar text-xl"></i>
           </div>
         </div>
         <p id="stat-deduction-detail" class="text-[10px] leading-snug text-gray-200 mt-2 pt-2 border-t border-white/20">
@@ -220,34 +258,7 @@
       </div>
     </section>
 
-      <!-- CARTOON ROUTE MAP WIDGET (สำหรับตกแต่งและดูภาพรวมจุดส่งแบบน่ารัก) -->
-        <section class="bg-[#F8F9FA] rounded-3xl border-2 border-[#C0C0C0] shadow-lg overflow-hidden">
-          <div class="px-5 py-3 bg-[#D3D3D3]/70 border-b border-[#C0C0C0] flex flex-wrap items-center justify-between gap-2">
-            <div class="flex items-center gap-3">
-              <div class="w-10 h-10 rounded-2xl bg-[#696969] text-emerald-300 flex items-center justify-center shadow-sm shrink-0">
-                <i class="fa-solid fa-map-location-dot text-xl"></i>
-              </div>
-              <div>
-                <h3 class="text-sm sm:text-base font-cute font-bold text-gray-800 flex items-center gap-2">
-                  แผนที่เส้นทางจำลอง (Cartoon Route)
-                  <span id="cartoon-map-badge" class="text-[10px] font-sans font-semibold px-2.5 py-0.5 rounded-full bg-white text-[#696969] border border-[#A9A9A9]">
-                    แสดงเส้นทางล่าสุด
-                  </span>
-                </h3>
-                <p id="cartoon-map-subtitle" class="text-[11px] text-[#696969]">คลิกปุ่ม "ดูเส้นทาง" ในตาราง หรือพิมพ์ในฟอร์มเพื่อดูภาพจำลองจุดส่ง</p>
-              </div>
-            </div>
-            <a id="cartoon-map-ext-link" href="https://maps.google.com" target="_blank" rel="noopener noreferrer"
-              class="px-3.5 py-1.5 rounded-2xl bg-white hover:bg-[#D3D3D3] text-rose-600 border border-[#A9A9A9] text-xs font-cute font-bold flex items-center gap-1.5 transition shadow-sm">
-              <i class="fa-solid fa-location-dot"></i>
-              <span>เปิดลิงก์ Google Map</span>
-            </a>
-          </div>
-          <!-- พื้นที่วาด SVG แผนที่การ์ตูน (ขยายความสูงอัตโนมัติตามจำนวนจุดส่ง เพื่อให้แสดงครบทุกจุด) -->
-          <div id="cartoon-map-canvas" class="w-full bg-gradient-to-b from-[#e8f4ea] via-[#f1f5f9] to-[#e2e8f0] p-2"></div>
-        </section>
-    
-    <!-- Workspace Grid: Left Form (DimGray Theme - 5 cols) + Right Cartoon Map & Log Table (7 cols) -->
+    <!-- Workspace Grid: Left Form (DimGray Theme - 5 cols) + Right Log Table (7 cols) -->
     <div class="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
 
       <!-- LEFT: ฟอร์มบันทึกการวิ่งรถ (โทนสี DimGray แตกต่างจากส่วนอื่น) -->
@@ -536,10 +547,8 @@
         </form>
       </section>
 
-      <!-- RIGHT: Cartoon Map Route Preview + ตารางรายการวิ่งรถ -->
+      <!-- RIGHT: ตารางรายการวิ่งรถ (7 cols) -->
       <div class="xl:col-span-7 space-y-5">
-
-      
 
         <!-- ตารางรายการวิ่งรถ -->
         <section class="bg-[#F8F9FA] rounded-3xl border-2 border-[#C0C0C0] shadow-xl overflow-hidden flex flex-col">
@@ -1202,6 +1211,11 @@
     ];
 
     function getExactRateFromTable(hasUnloader, distLabel, fuelIndex) {
+      const typeKey = hasUnloader ? "มีคนลง" : "ไม่มีคนลง";
+      const fuelLabel = FUEL_RANGES[fuelIndex]?.label;
+      if (liveRateLookupMap && fuelLabel && liveRateLookupMap[typeKey]?.[distLabel]?.[fuelLabel] !== undefined) {
+        return liveRateLookupMap[typeKey][distLabel][fuelLabel];
+      }
       const band = DISTANCE_BANDS.find(b => b.label === distLabel);
       if (!band || fuelIndex < 0) return 0;
       const offset = fuelIndex - 6;
@@ -1347,13 +1361,28 @@
     const GSHEET_CFG_KEY = "ka_truck_gsheet_cfg_v1";
 
     let currentTrips = [];
-    let liveRateLookupMap = null; // เก็บเรทราคาที่ดึงสดจากชีท Data (ถ้าเชื่อมต่อสำเร็จ)
+    let liveRateLookupMap = null;
     let selectedCycleId = "CURRENT";
     let manualStopsOverride = false;
     let modalRateTab = "มีคนลง";
     let currentMergeSourceId = null;
     let activeMainTab = "regular";
     let externalJobs = [];
+    let isStickyMapCollapsed = false;
+
+    function toggleStickyMapCollapse() {
+      isStickyMapCollapsed = !isStickyMapCollapsed;
+      const wrapper = document.getElementById("cartoon-map-wrapper");
+      const icon = document.getElementById("icon-toggle-map");
+      if (!wrapper || !icon) return;
+      if (isStickyMapCollapsed) {
+        wrapper.classList.add("hidden");
+        icon.className = "fa-solid fa-chevron-down text-xs";
+      } else {
+        wrapper.classList.remove("hidden");
+        icon.className = "fa-solid fa-chevron-up text-xs";
+      }
+    }
 
     // =========================================================================
     // HELPER & STORAGE & NAVIGATION FUNCTIONS
@@ -1449,13 +1478,13 @@
       if (tabName === "regular") {
         viewReg.classList.remove("hidden");
         viewExt.classList.add("hidden");
-        tabReg.className = "px-4 py-2 rounded-2xl bg-white text-gray-900 font-cute font-bold text-xs sm:text-sm flex items-center gap-2 shadow-sm transition cursor-pointer";
-        tabExt.className = "px-4 py-2 rounded-2xl bg-[#696969] hover:bg-[#808080] text-gray-100 border border-[#A9A9A9]/60 font-cute font-semibold text-xs sm:text-sm flex items-center gap-2 transition cursor-pointer";
+        tabReg.className = "px-3 py-1.5 rounded-xl bg-white text-gray-900 font-cute font-bold text-xs flex items-center gap-1.5 shadow-sm transition cursor-pointer whitespace-nowrap";
+        tabExt.className = "px-3 py-1.5 rounded-xl bg-[#696969] hover:bg-[#808080] text-gray-100 border border-[#A9A9A9]/60 font-cute font-semibold text-xs flex items-center gap-1.5 transition cursor-pointer whitespace-nowrap";
       } else {
         viewReg.classList.add("hidden");
         viewExt.classList.remove("hidden");
-        tabExt.className = "px-4 py-2 rounded-2xl bg-white text-gray-900 font-cute font-bold text-xs sm:text-sm flex items-center gap-2 shadow-sm transition cursor-pointer";
-        tabReg.className = "px-4 py-2 rounded-2xl bg-[#696969] hover:bg-[#808080] text-gray-100 border border-[#A9A9A9]/60 font-cute font-semibold text-xs sm:text-sm flex items-center gap-2 transition cursor-pointer";
+        tabExt.className = "px-3 py-1.5 rounded-xl bg-white text-gray-900 font-cute font-bold text-xs flex items-center gap-1.5 shadow-sm transition cursor-pointer whitespace-nowrap";
+        tabReg.className = "px-3 py-1.5 rounded-xl bg-[#696969] hover:bg-[#808080] text-gray-100 border border-[#A9A9A9]/60 font-cute font-semibold text-xs flex items-center gap-1.5 transition cursor-pointer whitespace-nowrap";
         calculateExternalRate(false);
       }
     }
@@ -1473,7 +1502,6 @@
       renderExternalJobsList();
       renderAll();
 
-      // ลองดึงข้อมูลสดจาก Google Sheet อัตโนมัติเมื่อเปิดหน้าเว็บ
       syncFromGoogleSheet(false);
     };
 
@@ -1511,7 +1539,6 @@
       showToast("คัดลอกโค้ด Apps Script เรียบร้อยแล้ว", "success");
     }
 
-    // ดึงข้อมูลจาก Google Visualization JSONP/Fetch API (ไม่ต้องใช้ API Key หากชีทเปิดอ่านสาธารณะ)
     function fetchGoogleSheetTab(sheetId, sheetName) {
       return new Promise((resolve, reject) => {
         const cbName = "gvizCb_" + Math.random().toString(36).slice(2);
@@ -1591,7 +1618,6 @@
           fetchGoogleSheetTab(sheetId, "Data")
         ]);
 
-        // 1. อัปเดตตารางอัตราจ่ายจากชีท Data
         if (dataTable && dataTable.rows) {
           const map = { "มีคนลง": {}, "ไม่มีคนลง": {} };
           dataTable.rows.forEach(r => {
@@ -1610,7 +1636,6 @@
           }
         }
 
-        // 2. แปลงข้อมูลชีท "รอบปัจจุบัน"
         if (currTable && currTable.rows) {
           const parsedCurr = [];
           const rows = currTable.rows;
@@ -1660,7 +1685,6 @@
           }
         }
 
-        // 3. แปลงข้อมูลชีท "ประวัติ" แยกตามวันที่จ่าย
         if (histTable && histTable.rows) {
           const byPayDate = {};
           const rows = histTable.rows;
@@ -1714,7 +1738,7 @@
         }
 
         if (dot) {
-          dot.className = "w-2.5 h-2.5 rounded-full bg-emerald-400";
+          dot.className = "w-2 h-2 rounded-full bg-emerald-400";
           dot.title = "เชื่อมต่อ Google Sheet สำเร็จ";
         }
         if (statusText) {
@@ -1726,7 +1750,7 @@
         if (showAlert) showToast("ดึงข้อมูลล่าสุดจาก Google Sheet เรียบร้อยแล้ว!", "success");
       } catch (err) {
         if (dot) {
-          dot.className = "w-2.5 h-2.5 rounded-full bg-amber-400";
+          dot.className = "w-2 h-2 rounded-full bg-amber-400";
           dot.title = "ใช้งานข้อมูลในเครื่อง (Google Sheet ยังไม่ได้เปิดสิทธิ์อ่านสาธารณะ)";
         }
         if (statusText) {
@@ -1783,20 +1807,6 @@
       }
 
       recalcExternalNetOnly();
-    }
-
-    function getExactRateFromTable(hasUnloader, distLabel, fuelIndex) {
-      const typeKey = hasUnloader ? "มีคนลง" : "ไม่มีคนลง";
-      const fuelLabel = FUEL_RANGES[fuelIndex]?.label;
-      if (liveRateLookupMap && fuelLabel && liveRateLookupMap[typeKey]?.[distLabel]?.[fuelLabel] !== undefined) {
-        return liveRateLookupMap[typeKey][distLabel][fuelLabel];
-      }
-      const band = DISTANCE_BANDS.find(b => b.label === distLabel);
-      if (!band || fuelIndex < 0) return 0;
-      const offset = fuelIndex - 6;
-      const base = hasUnloader ? band.baseYes : band.baseNo;
-      const step = hasUnloader ? band.stepYes : band.stepNo;
-      return Math.round((base + offset * step) * 10) / 10;
     }
 
     function onManualQuoteChange() {
@@ -2093,7 +2103,6 @@
         });
       }
 
-      // จัดวางหมุดแบบหลายแถว (สูงสุด 5 จุดต่อแถว เลื้อยซ้าย->ขวา และ ขวา->ซ้าย) เพื่อให้แสดงครบ 100% ทุกจุด
       const colsPerRow = 5;
       const totalRows = Math.ceil(nodes.length / colsPerRow);
       const width = 820;
@@ -2116,7 +2125,6 @@
         return { ...node, x, y, row };
       });
 
-      // สร้างเส้นถนนเชื่อมต่อจุดที่ 1 -> 2 -> 3 ... จนครบทุกจุด
       let pathD = `M ${points[0].x} ${points[0].y}`;
       for (let i = 0; i < points.length - 1; i++) {
         const p0 = points[i];
@@ -2125,9 +2133,7 @@
           const midX = (p0.x + p1.x) / 2;
           pathD += ` C ${midX} ${p0.y}, ${midX} ${p1.y}, ${p1.x} ${p1.y}`;
         } else {
-          // โค้ง U-turn ลงแถวถัดไป
           const turnOffset = (p0.row % 2 === 0) ? 48 : -48;
-          const midY = (p0.y + p1.y) / 2;
           pathD += ` C ${p0.x + turnOffset} ${p0.y}, ${p1.x + turnOffset} ${p1.y}, ${p1.x} ${p1.y}`;
         }
       }
@@ -2181,7 +2187,6 @@
             <circle cx="8" cy="9" r="9" fill="#16a34a" />
           </g>
 
-          <!-- ป้ายสรุปจำนวนจุดส่ง + ระยะทาง -->
           <g transform="translate(${width - 235}, 10)">
             <rect x="0" y="0" width="222" height="28" rx="14" fill="#696969" stroke="#ffffff" stroke-width="2" />
             <text x="111" y="18" text-anchor="middle" fill="#ffffff" font-size="11.5" font-weight="700" font-family="Mali, Prompt, sans-serif">
@@ -2189,12 +2194,10 @@
             </text>
           </g>
 
-          <!-- เส้นถนนคดเคี้ยวครบทุกจุด -->
           <path d="${pathD}" fill="none" stroke="#94a3b8" stroke-width="19" stroke-linecap="round" stroke-linejoin="round" />
           <path d="${pathD}" fill="none" stroke="#475569" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" />
           <path d="${pathD}" fill="none" stroke="#fde047" stroke-width="2" stroke-dasharray="7 6" stroke-linecap="round" stroke-linejoin="round" />
 
-          <!-- รถบรรทุกการ์ตูน -->
           <g transform="translate(${truckPt.x - 18}, ${truckPt.y - 11})">
             <rect x="0" y="4" width="22" height="13" rx="4" fill="#10b981" stroke="#ffffff" stroke-width="1.6" />
             <path d="M22 7 L29 7 L32 12 L32 17 L22 17 Z" fill="#f59e0b" stroke="#ffffff" stroke-width="1.6" />
@@ -2219,7 +2222,7 @@
           destinations,
           distance,
           mapUrl,
-          labelTitle: "กำลังกรอกข้อมูลในฟอร์ม"
+          labelTitle: "กำลังกรอกข้อมูล"
         });
       }
     }
@@ -2233,9 +2236,9 @@
         destinations: trip.destinations,
         distance: trip.distance,
         mapUrl: trip.mapUrl,
-        labelTitle: `เที่ยววันที่ ${formatThaiDate(trip.date)}`
+        labelTitle: `${formatThaiDate(trip.date)}`
       });
-      document.getElementById("cartoon-map-canvas")?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      if (isStickyMapCollapsed) toggleStickyMapCollapse();
     }
 
     function pasteSampleDestinations() {
@@ -2412,7 +2415,7 @@
 
       calculateLiveRate();
       updateCartoonMapFromForm();
-      window.scrollTo({ top: 0, behavior: "smooth" });
+      document.getElementById("trip-form")?.scrollIntoView({ behavior: "smooth", block: "start" });
     }
 
     function deleteTrip(id) {
