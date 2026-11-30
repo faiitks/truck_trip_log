@@ -2043,6 +2043,7 @@ function normalizeDateKey(val) {
             });
           }
           if (parsedCurr.length > 0) {
+            parsedCurr.sort((a, b) => new Date(b.date) - new Date(a.date));
             currentTrips = parsedCurr;
             saveTripsToStorage();
           }
@@ -2928,7 +2929,7 @@ function normalizeDateKey(val) {
       updateDashboardStats();
 
       if (activeList.length > 0) {
-        const latest = activeList[0];
+        const latest = [...activeList].sort((a, b) => new Date(b.date) - new Date(a.date))[0];
         renderCartoonRouteMap({
           origin: latest.origin,
           destinations: latest.destinations,
