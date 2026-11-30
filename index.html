@@ -2038,8 +2038,25 @@
       }
     }
 
-    function pushTripToGoogleSheetIfConfigured(tripObj) { const webAppUrl = document.getElementById("gsheet-webapp-url")?.value.trim(); if (!webAppUrl) { showToast("บันทึกในเครื่องแล้ว (ยังไม่ได้ใส่ Web App URL จึงยังไม่ส่งเข้า Google Sheet)", "info"); return; } const payloadStr = encodeURIComponent(JSON.stringify(tripObj)); const sep = webAppUrl.includes("?") ? "&" : "?"; const targetUrl = `${webAppUrl}${sep}payload=${payloadStr}&_t=${Date.now()}`; // ส่งแบบ Script Request (ทะลุ CORS 100% ทั้งบนคอมและมือถือ) const script = document.createElement("script"); let finished = false; const cleanup = () => { if (script.parentNode) script.parentNode.removeChild(script); }; // Google Apps Script จะ Redirect ไปหน้า ContentService ซึ่งเบราว์เซอร์โหลดสำเร็จ (onload หรือ onerror หลัง Redirect) script.onload = () => { if (finished) return; finished = true; cleanup(); showToast("ส่งข้อมูลเข้า Google Sheet เรียบร้อยแล้ว!", "success"); setTimeout(() => syncFromGoogleSheet(false), 1500); }; script.onerror = () => { if (finished) return; finished = true; cleanup(); // ยิงซ้ำด้วย Image Ping อีก 1 ชั้นเพื่อความชัวร์ 100% const img = new Image(); img.src = targetUrl + "&ping=1"; showToast("ส่งคำสั่งบันทึกไปที่ Google Sheet แล้ว!", "success"); setTimeout(() => syncFromGoogleSheet(false), 1800); }; script.src = targetUrl; document.body.appendChild(script); } try { await fetch(webAppUrl, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(tripObj) }); showToast("ส่งข้อมูลเข้า Google Sheet เรียบร้อยแล้ว!", "success"); setTimeout(() => syncFromGoogleSheet(false), 1800); } catch (e) { showToast("บันทึกในเครื่องแล้ว แต่ส่งเข้า Google Sheet ไม่สำเร็จ", "error"); } }
-
+    async function pushTripToGoogleSheetIfConfigured(tripObj) {
+      const webAppUrl = document.getElementById("gsheet-webapp-url")?.value.trim();
+      if (!webAppUrl) {
+        showToast("บันทึกในเครื่องแล้ว (ยังไม่ได้ใส่ Web App URL จึงยังไม่ส่งเข้า Google Sheet)", "info");
+        return;
+      }
+      try {
+        await fetch(webAppUrl, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(tripObj)
+        });
+        showToast("ส่งข้อมูลเข้า Google Sheet เรียบร้อยแล้ว!", "success");
+        setTimeout(() => syncFromGoogleSheet(false), 1800);
+      } catch (e) {
+        showToast("บันทึกในเครื่องแล้ว แต่ส่งเข้า Google Sheet ไม่สำเร็จ", "error");
+      }
+    }
     // =========================================================================
     // คำนวณเรทรถรับงานนอก (เจ้าของรถขับเอง: ตัดค่าแรงคนขับออกจากต้นทุน)
     // =========================================================================
