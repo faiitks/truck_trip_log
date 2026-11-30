@@ -2040,17 +2040,21 @@
 
     async function pushTripToGoogleSheetIfConfigured(tripObj) {
       const webAppUrl = document.getElementById("gsheet-webapp-url")?.value.trim();
-      if (!webAppUrl) return;
+      if (!webAppUrl) {
+        showToast("บันทึกในเครื่องแล้ว (ยังไม่ได้ใส่ Web App URL จึงยังไม่ส่งเข้า Google Sheet)", "info");
+        return;
+      }
       try {
         await fetch(webAppUrl, {
           method: "POST",
           mode: "no-cors",
-          headers: { "Content-Type": "application/json" },
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
           body: JSON.stringify(tripObj)
         });
-        showToast("ส่งข้อมูลเข้า Google Sheet เรียบร้อยแล้ว", "success");
+        showToast("ส่งข้อมูลเข้า Google Sheet เรียบร้อยแล้ว!", "success");
+        setTimeout(() => syncFromGoogleSheet(false), 1800);
       } catch (e) {
-        showToast("บันทึกในเว็บแล้ว แต่ส่งเข้า Google Sheet ไม่สำเร็จ", "error");
+        showToast("บันทึกในเครื่องแล้ว แต่ส่งเข้า Google Sheet ไม่สำเร็จ", "error");
       }
     }
 
