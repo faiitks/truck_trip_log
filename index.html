@@ -39,7 +39,7 @@
       color: #1f2937;
     }
     .font-cute {
-      font-family: 'Mali', 'Prompt', 'sans-serif';
+      font-family: 'Mali', 'Prompt', sans-serif;
     }
     ::-webkit-scrollbar {
       width: 8px;
@@ -67,22 +67,19 @@
   <!-- Toast Notification -->
   <div id="toast-container" class="fixed top-4 right-4 z-50 flex flex-col gap-2 pointer-events-none"></div>
 
-  <!-- Top Header (ปรับให้กะทัดรัดบนมือถือ และไม่ล็อกค้างเพื่อคืนพื้นที่หน้าจอให้แผนที่) -->
-  <header class="bg-[#696969] text-white border-b border-[#A9A9A9] shadow-sm">
-    <div class="max-w-[1680px] mx-auto px-3 sm:px-6 py-2 sm:py-3 flex items-center justify-between gap-2">
-      <!-- Brand (ย่อให้กระชับ) -->
+  <!-- Top Header (กะทัดรัดบนมือถือและไม่ล็อกค้าง เพื่อคืนพื้นที่ให้แผนที่เส้นทางด้านบน) -->
+  <header class="bg-[#696969] text-white border-b-2 border-[#A9A9A9] shadow-sm">
+    <div class="max-w-[1680px] mx-auto px-3 sm:px-6 py-2 sm:py-2.5 flex items-center justify-between gap-2">
+      <!-- Brand -->
       <div class="flex items-center gap-2.5 min-w-0">
-        <div class="w-9 h-9 sm:w-11 sm:h-11 rounded-xl bg-[#808080] border border-[#C0C0C0] flex items-center justify-center shadow-inner shrink-0">
+        <div class="w-9 h-9 sm:w-11 sm:h-11 rounded-2xl bg-[#808080] border border-[#C0C0C0] flex items-center justify-center shadow-inner shrink-0">
           <i class="fa-solid fa-truck-fast text-lg sm:text-2xl text-emerald-300"></i>
         </div>
         <div class="min-w-0">
           <h1 class="text-sm sm:text-lg font-cute font-bold tracking-tight text-white truncate flex items-center gap-1.5">
-            บันทึกการวิ่งรถ
-            <span class="hidden md:inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-sans font-semibold bg-emerald-500/25 text-emerald-200 border border-emerald-400/40">
-              รถ 4 ล้อ 3 ตัน
-            </span>
+            <span>บันทึกการวิ่งรถ & คำนวณอัตราจ่าย</span>
           </h1>
-          <p class="text-[10px] sm:text-xs text-gray-200 truncate">
+          <p class="text-[11px] sm:text-xs text-gray-200 truncate">
             <strong class="text-white">ก้า</strong> • <strong class="text-white">ผอ 9836</strong> • ตังนำปากช่อง
           </p>
         </div>
@@ -91,43 +88,43 @@
       <!-- Right Actions (ปุ่มไอคอนขนาดกะทัดรัดบนมือถือ) -->
       <div class="flex items-center gap-1.5 shrink-0">
         <button type="button" onclick="openSheetSyncModal()" title="ซิงค์ Google Sheet"
-          class="px-2.5 py-1.5 sm:px-3.5 sm:py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white border border-sky-400 text-xs font-cute font-bold flex items-center gap-1.5 transition cursor-pointer shadow-sm">
+          class="px-2.5 sm:px-3.5 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white border border-sky-400 text-xs font-cute font-bold flex items-center gap-1.5 transition cursor-pointer shadow-sm">
           <i class="fa-solid fa-cloud-arrow-down text-sm text-sky-200"></i>
-          <span class="hidden sm:inline">ซิงค์ชีท</span>
+          <span class="hidden md:inline">ซิงค์ Sheet</span>
           <span id="gsheet-status-dot" class="w-2 h-2 rounded-full bg-amber-300 animate-pulse"></span>
         </button>
 
         <button type="button" onclick="openRateModal()" title="ตารางอัตราค่าขนส่ง (Data)"
-          class="px-2.5 py-1.5 sm:px-3.5 sm:py-2 rounded-xl bg-[#808080] hover:bg-[#A9A9A9] text-white border border-[#C0C0C0] text-xs font-cute font-semibold flex items-center gap-1.5 transition cursor-pointer shadow-sm">
+          class="px-2.5 sm:px-3.5 py-2 rounded-xl bg-[#808080] hover:bg-[#A9A9A9] text-white border border-[#C0C0C0] text-xs font-cute font-semibold flex items-center gap-1.5 transition cursor-pointer shadow-sm">
           <i class="fa-solid fa-table-list text-sm text-emerald-300"></i>
-          <span class="hidden sm:inline">เรท Data</span>
+          <span class="hidden md:inline">ตารางเรท Data</span>
         </button>
 
         <button type="button" id="btn-header-export" onclick="exportActiveCycleToExcel()" title="ส่งออก Excel (.xlsx)"
-          class="px-2.5 py-1.5 sm:px-3.5 sm:py-2 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white text-xs font-cute font-bold flex items-center gap-1.5 shadow-sm transition cursor-pointer">
+          class="px-2.5 sm:px-3.5 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white text-xs font-cute font-bold flex items-center gap-1.5 shadow-sm transition cursor-pointer">
           <i class="fa-solid fa-file-excel text-sm"></i>
           <span class="hidden sm:inline">Excel</span>
         </button>
       </div>
     </div>
 
-    <!-- Main Mode Switcher Bar (แบบแถวเดียวกระชับ) -->
-    <div class="bg-[#5a5a5a] border-t border-[#A9A9A9]/40">
+    <!-- Main Mode Switcher Bar (งานประจำ vs คำนวณเรทรถรับงานนอก vs แดชบอร์ดสรุปแต่ละรอบ) -->
+    <div class="bg-[#5a5a5a] border-t border-[#A9A9A9]/50">
       <div class="max-w-[1680px] mx-auto px-3 sm:px-6 py-1.5 flex items-center gap-1.5 overflow-x-auto">
         <button type="button" id="nav-tab-regular" onclick="switchMainTab('regular')"
-          class="px-3 py-1.5 rounded-xl bg-white text-gray-900 font-cute font-bold text-xs flex items-center gap-1.5 shadow-sm transition cursor-pointer whitespace-nowrap">
+          class="px-3.5 py-1.5 rounded-xl bg-white text-gray-900 font-cute font-bold text-xs sm:text-sm flex items-center gap-1.5 shadow-sm transition cursor-pointer whitespace-nowrap shrink-0">
           <i class="fa-solid fa-clipboard-list text-sm text-emerald-600"></i>
           <span>งานประจำ</span>
         </button>
 
         <button type="button" id="nav-tab-external" onclick="switchMainTab('external')"
-          class="px-3 py-1.5 rounded-xl bg-[#696969] hover:bg-[#808080] text-gray-100 border border-[#A9A9A9]/60 font-cute font-semibold text-xs flex items-center gap-1.5 transition cursor-pointer whitespace-nowrap">
+          class="px-3.5 py-1.5 rounded-xl bg-[#696969] hover:bg-[#808080] text-gray-100 border border-[#A9A9A9]/60 font-cute font-semibold text-xs sm:text-sm flex items-center gap-1.5 transition cursor-pointer whitespace-nowrap shrink-0">
           <i class="fa-solid fa-calculator text-sm text-amber-300"></i>
-          <span>คำนวณเรท (งานนอก)</span>
+          <span>คำนวณเรทรถ (งานนอก)</span>
         </button>
 
         <button type="button" id="nav-tab-dashboard" onclick="switchMainTab('dashboard')"
-          class="px-3.5 py-1.5 rounded-2xl bg-[#696969] hover:bg-[#808080] text-gray-100 border border-[#A9A9A9]/60 font-cute font-semibold text-xs sm:text-sm flex items-center gap-1.5 transition cursor-pointer">
+          class="px-3.5 py-1.5 rounded-xl bg-[#696969] hover:bg-[#808080] text-gray-100 border border-[#A9A9A9]/60 font-cute font-semibold text-xs sm:text-sm flex items-center gap-1.5 transition cursor-pointer whitespace-nowrap shrink-0">
           <i class="fa-solid fa-chart-column text-sm text-sky-300"></i>
           <span>แดชบอร์ดสรุปแต่ละรอบ</span>
         </button>
@@ -138,61 +135,8 @@
   <!-- ======================================================================= -->
   <!-- VIEW 1: บันทึกการวิ่งรถ (งานประจำ)                                        -->
   <!-- ======================================================================= -->
-  <main id="view-regular" class="flex-1 max-w-[1680px] w-full mx-auto px-3 sm:px-6 py-4 sm:py-6 space-y-4 sm:space-y-6">
+  <main id="view-regular" class="flex-1 max-w-[1680px] w-full mx-auto px-3 sm:px-6 py-4 sm:py-6 space-y-5">
 
-    <!-- STICKY CARTOON ROUTE MAP WIDGET (ล็อกอยู่ด้านบนสุดตอนเลื่อนหน้าจอ และพับย่อ/ขยายได้บนมือถือ) -->
-    <section id="sticky-map-section" class="sticky top-0 z-20 bg-[#F8F9FA]/95 backdrop-blur-md rounded-2xl sm:rounded-3xl border-2 border-[#A9A9A9] shadow-lg overflow-hidden transition-all">
-      <div class="px-3.5 sm:px-5 py-2 sm:py-2.5 bg-[#D3D3D3]/90 border-b border-[#C0C0C0] flex items-center justify-between gap-2">
-        <div class="flex items-center gap-2 min-w-0">
-          <div class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-[#696969] text-emerald-300 flex items-center justify-center shadow-sm shrink-0">
-            <i class="fa-solid fa-map-location-dot text-base sm:text-lg"></i>
-          </div>
-          <div class="min-w-0">
-            <h3 class="text-xs sm:text-sm font-cute font-bold text-gray-800 flex items-center gap-1.5 truncate">
-              <span>เส้นทางจำลอง</span>
-              <span id="cartoon-map-badge" class="text-[10px] font-sans font-semibold px-2 py-0.5 rounded-full bg-white text-[#696969] border border-[#A9A9A9] truncate">
-                ล่าสุด
-              </span>
-            </h3>
-            <p id="cartoon-map-subtitle" class="text-[10px] sm:text-[11px] text-[#696969] truncate">คลิก "ดูเส้นทาง" หรือพิมพ์ในฟอร์ม</p>
-          </div>
-        </div>
-        <div class="flex items-center gap-1 sm:gap-1.5 shrink-0">
-          <!-- ปุ่มซูมเข้า / ซูมออกแผนที่ -->
-          <div class="flex items-center bg-white rounded-xl border border-[#A9A9A9] overflow-hidden shadow-sm">
-            <button type="button" onclick="zoomCartoonMap(-0.2)" title="ซูมออก"
-              class="w-7 h-7 sm:w-8 sm:h-8 hover:bg-[#D3D3D3] text-gray-700 flex items-center justify-center transition cursor-pointer">
-              <i class="fa-solid fa-magnifying-glass-minus text-[11px]"></i>
-            </button>
-            <button type="button" onclick="resetCartoonMapZoom()" id="map-zoom-label" title="รีเซ็ตขนาด 100%"
-              class="px-1.5 h-7 sm:h-8 text-[10px] sm:text-[11px] font-cute font-bold text-[#696969] hover:bg-[#F8F9FA] border-x border-[#D3D3D3] cursor-pointer">
-              100%
-            </button>
-            <button type="button" onclick="zoomCartoonMap(0.2)" title="ซูมเข้า"
-              class="w-7 h-7 sm:w-8 sm:h-8 hover:bg-[#D3D3D3] text-gray-700 flex items-center justify-center transition cursor-pointer">
-              <i class="fa-solid fa-magnifying-glass-plus text-[11px]"></i>
-            </button>
-          </div>
-
-          <a id="cartoon-map-ext-link" href="https://maps.google.com" target="_blank" rel="noopener noreferrer"
-            class="px-2.5 py-1.5 rounded-xl bg-white hover:bg-[#D3D3D3] text-rose-600 border border-[#A9A9A9] text-[11px] font-cute font-bold flex items-center gap-1 transition shadow-sm">
-            <i class="fa-solid fa-location-dot"></i>
-            <span class="hidden sm:inline">เปิด Google Map</span>
-            <span class="sm:hidden">Map</span>
-          </a>
-          <button type="button" onclick="toggleStickyMapCollapse()" id="btn-toggle-map" title="ย่อ/ขยายแผนที่"
-            class="w-8 h-8 rounded-xl bg-[#696969] hover:bg-[#555555] text-white flex items-center justify-center transition cursor-pointer shadow-sm">
-            <i id="icon-toggle-map" class="fa-solid fa-chevron-up text-xs"></i>
-          </button>
-        </div>
-      </div>
-      <!-- พื้นที่วาด SVG แผนที่การ์ตูน (จำกัดความสูงบนมือถือและเลื่อนดูได้ เพื่อไม่ให้บังฟอร์มด้านล่าง) -->
-      <div id="cartoon-map-wrapper" class="transition-all duration-200 max-h-[165px] sm:max-h-[260px] overflow-y-auto bg-gradient-to-b from-[#e8f4ea] via-[#f1f5f9] to-[#e2e8f0] p-1.5 sm:p-2">
-        <div id="cartoon-map-canvas" class="w-full"></div>
-      </div>
-    </section>
-
-    <!-- Dashboard Summary Cards (จัดรวมเป็น 3 กรอบหลักตามต้องการ) -->
     <!-- การ์ดสรุปยอดรวมทั้งหมดในกรอบเดียว (ประหยัดพื้นที่บนมือถือ) -->
     <section aria-label="สรุปยอดรอบที่เลือก" class="bg-[#F8F9FA] rounded-3xl p-4 sm:p-5 border-2 border-[#808080] shadow-md space-y-3">
       <div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-[#D3D3D3]">
@@ -270,6 +214,61 @@
       </div>
     </section>
 
+    <!-- CARTOON ROUTE MAP WIDGET (ล็อกติดด้านบนสุดเวลาเลื่อนดูในมือถือ + ซูมเข้า/ออก + พับเก็บได้) -->
+    <section id="sticky-map-section" class="sticky top-0 z-30 bg-[#F8F9FA] rounded-2xl sm:rounded-3xl border-2 border-[#808080] shadow-xl overflow-hidden transition-all">
+      <div class="px-3.5 sm:px-5 py-2.5 bg-[#D3D3D3] border-b border-[#A9A9A9] flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-[#696969] text-emerald-300 flex items-center justify-center shadow-sm shrink-0">
+            <i class="fa-solid fa-map-location-dot text-base sm:text-lg"></i>
+          </div>
+          <div class="min-w-0">
+            <div class="flex items-center gap-1.5">
+              <h3 class="text-xs sm:text-sm font-cute font-bold text-gray-800 truncate">เส้นทางจำลอง</h3>
+              <span id="cartoon-map-badge" class="text-[10px] font-sans font-semibold px-2 py-0.5 rounded-full bg-white text-[#696969] border border-[#A9A9A9] truncate">
+                ล่าสุด
+              </span>
+            </div>
+            <p id="cartoon-map-subtitle" class="text-[10px] sm:text-[11px] text-[#696969] truncate">แสดงครบทุกจุดส่ง</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-1 sm:gap-1.5 shrink-0">
+          <!-- ปุ่มซูมเข้า / ซูมออกแผนที่ -->
+          <div class="flex items-center bg-white rounded-xl border border-[#A9A9A9] overflow-hidden shadow-sm">
+            <button type="button" onclick="zoomCartoonMap(-0.2)" title="ซูมออก"
+              class="w-7 h-7 sm:w-8 sm:h-8 hover:bg-[#D3D3D3] text-gray-700 flex items-center justify-center transition cursor-pointer">
+              <i class="fa-solid fa-magnifying-glass-minus text-[11px]"></i>
+            </button>
+            <button type="button" onclick="resetCartoonMapZoom()" id="map-zoom-label" title="รีเซ็ตขนาด 100%"
+              class="px-1.5 h-7 sm:h-8 text-[10px] sm:text-[11px] font-cute font-bold text-[#696969] hover:bg-[#F8F9FA] border-x border-[#D3D3D3] cursor-pointer">
+              100%
+            </button>
+            <button type="button" onclick="zoomCartoonMap(0.2)" title="ซูมเข้า"
+              class="w-7 h-7 sm:w-8 sm:h-8 hover:bg-[#D3D3D3] text-gray-700 flex items-center justify-center transition cursor-pointer">
+              <i class="fa-solid fa-magnifying-glass-plus text-[11px]"></i>
+            </button>
+          </div>
+
+          <a id="cartoon-map-ext-link" href="https://maps.google.com" target="_blank" rel="noopener noreferrer"
+            class="px-2.5 py-1.5 rounded-xl bg-white hover:bg-[#D3D3D3] text-rose-600 border border-[#A9A9A9] text-[11px] font-cute font-bold flex items-center gap-1 transition shadow-sm">
+            <i class="fa-solid fa-location-dot"></i>
+            <span class="hidden sm:inline">เปิด Google Map</span>
+            <span class="sm:hidden">Map</span>
+          </a>
+
+          <button type="button" onclick="toggleStickyMapCollapse()" id="btn-toggle-map" title="ย่อ/ขยายแผนที่"
+            class="w-8 h-8 rounded-xl bg-[#696969] hover:bg-[#555555] text-white flex items-center justify-center transition cursor-pointer shadow-sm">
+            <i id="icon-toggle-map" class="fa-solid fa-chevron-up text-xs"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- พื้นที่วาด SVG แผนที่การ์ตูน (จำกัดความสูงบนมือถือและเลื่อนดูได้ทุกทิศทางเมื่อซูม) -->
+      <div id="cartoon-map-wrapper" class="max-h-[190px] sm:max-h-[300px] overflow-auto bg-gradient-to-b from-[#e8f4ea] via-[#f1f5f9] to-[#e2e8f0] p-1.5 sm:p-2 transition-all">
+        <div id="cartoon-map-canvas" class="w-full transition-all duration-200"></div>
+      </div>
+    </section>
+
     <!-- Workspace Grid: Left Form (DimGray Theme - 5 cols) + Right Log Table (7 cols) -->
     <div class="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
 
@@ -291,7 +290,7 @@
         </div>
 
         <form id="trip-form" onsubmit="handleFormSubmit(event)" class="p-5 space-y-4">
-          <input type="hidden" id="edit-trip-id" value="" />
+          <input type="hidden" id="edit-trip-id" name="edit-trip-id" value="" />
 
           <!-- แถวที่ 1: วันที่ & ชื่อคนขับ -->
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
@@ -300,7 +299,7 @@
                 วันที่วิ่งรถ <span class="text-rose-300">*</span>
               </label>
               <div class="flex gap-1.5">
-                <input type="datetime-local" id="input-date" required
+                <input type="datetime-local" id="input-date" name="input-date" required
                   class="w-full px-3.5 py-2.5 rounded-2xl border-2 border-[#A9A9A9] text-sm text-gray-900 bg-[#F8F9FA] focus:outline-none focus:ring-2 focus:ring-emerald-400 transition">
                 <button type="button" onclick="setNowDate()" title="ตั้งเป็นเวลาปัจจุบัน"
                   class="px-3 py-2 rounded-2xl bg-[#808080] hover:bg-[#A9A9A9] text-white border border-[#C0C0C0] text-xs font-medium shrink-0 transition cursor-pointer">
@@ -317,7 +316,7 @@
                 <span class="absolute inset-y-0 left-3.5 flex items-center text-[#696969]">
                   <i class="fa-solid fa-user-tie text-base"></i>
                 </span>
-                <input type="text" id="input-driver" value="ก้า" required
+                <input type="text" id="input-driver" name="input-driver" value="ก้า" required
                   class="w-full pl-10 pr-3.5 py-2.5 rounded-2xl border-2 border-[#A9A9A9] text-sm font-medium text-gray-900 bg-[#F8F9FA] focus:outline-none focus:ring-2 focus:ring-emerald-400 transition">
               </div>
             </div>
@@ -333,7 +332,7 @@
                 <span class="absolute inset-y-0 left-3.5 flex items-center text-[#696969]">
                   <i class="fa-solid fa-id-card text-base"></i>
                 </span>
-                <input type="text" id="input-plate" value="ผอ 9836" required
+                <input type="text" id="input-plate" name="input-plate" value="ผอ 9836" required
                   class="w-full pl-10 pr-3.5 py-2.5 rounded-2xl border-2 border-[#A9A9A9] text-sm font-medium text-gray-900 bg-[#F8F9FA] focus:outline-none focus:ring-2 focus:ring-emerald-400 transition">
               </div>
             </div>
@@ -346,7 +345,7 @@
                 <span class="absolute inset-y-0 left-3.5 flex items-center text-[#696969]">
                   <i class="fa-solid fa-warehouse text-base"></i>
                 </span>
-                <input type="text" id="input-origin" value="ตังนำปากช่อง" required
+                <input type="text" id="input-origin" name="input-origin" value="ตังนำปากช่อง" required
                   oninput="updateCartoonMapFromForm()"
                   class="w-full pl-10 pr-3.5 py-2.5 rounded-2xl border-2 border-[#A9A9A9] text-sm font-medium text-gray-900 bg-[#F8F9FA] focus:outline-none focus:ring-2 focus:ring-emerald-400 transition">
               </div>
@@ -363,7 +362,7 @@
                 วางตัวอย่าง
               </button>
             </div>
-            <textarea id="input-destinations" rows="3" required placeholder="1)บ้านไร่เบญจา&#10;2)ทัสคัน&#10;3)ร้านครูเเดง&#10;4)ชาวเกษตร คลองม่วง"
+            <textarea id="input-destinations" name="input-destinations" rows="3" required placeholder="1)บ้านไร่เบญจา&#10;2)ทัสคัน&#10;3)ร้านครูเเดง&#10;4)ชาวเกษตร คลองม่วง"
               oninput="handleDestinationsChange()"
               class="w-full p-3.5 rounded-2xl border-2 border-[#A9A9A9] text-sm text-gray-900 bg-[#F8F9FA] placeholder-gray-400 leading-relaxed focus:outline-none focus:ring-2 focus:ring-emerald-400 transition"></textarea>
           </div>
@@ -375,7 +374,7 @@
                 จำนวนจุดส่ง <span class="text-emerald-200 font-normal">(นับอัตโนมัติ)</span>
               </label>
               <div class="relative flex items-center">
-                <input type="number" id="input-stops" value="0" min="0" required
+                <input type="number" id="input-stops" name="input-stops" value="0" min="0" required
                   oninput="manualStopsOverride = true"
                   class="w-full pl-3.5 pr-12 py-2.5 rounded-2xl border-2 border-emerald-400 bg-emerald-50 text-sm font-bold text-emerald-900 focus:outline-none focus:ring-2 focus:ring-emerald-400 transition">
                 <span class="absolute right-3.5 text-xs font-semibold text-emerald-800">จุด</span>
@@ -387,7 +386,7 @@
                 น้ำหนักบรรทุก <span class="text-rose-300">*</span>
               </label>
               <div class="relative flex items-center">
-                <input type="number" id="input-weight" placeholder="เช่น 3500" min="0" step="1" required
+                <input type="number" id="input-weight" name="input-weight" placeholder="เช่น 3500" min="0" step="1" required
                   class="w-full pl-3.5 pr-12 py-2.5 rounded-2xl border-2 border-[#A9A9A9] text-sm font-medium text-gray-900 bg-[#F8F9FA] placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-emerald-400 transition">
                 <span class="absolute right-3.5 text-xs font-semibold text-[#696969]">kg</span>
               </div>
@@ -396,19 +395,19 @@
 
           <!-- แถวที่ 5: มี/ไม่มีคนลง (แท็บ "มีคนลง" สีเขียวเด่นชัด) -->
           <div>
-            <label class="block text-xs font-semibold text-gray-100 mb-1.5">
+            <p class="block text-xs font-semibold text-gray-100 mb-1.5">
               สถานะคนลงสินค้า (มี/ไม่มีคนลง) <span class="text-rose-300">*</span>
-            </label>
+            </p>
             <div class="grid grid-cols-2 gap-3">
-              <label class="cursor-pointer">
-                <input type="radio" name="unloader" value="มี" class="peer sr-only" checked onchange="calculateLiveRate()">
+              <label for="unloader-yes" class="cursor-pointer">
+                <input type="radio" id="unloader-yes" name="unloader" value="มี" class="peer sr-only" checked onchange="calculateLiveRate()">
                 <div class="p-3 rounded-2xl border-2 border-[#A9A9A9] bg-[#808080] text-gray-100 peer-checked:border-emerald-400 peer-checked:bg-emerald-600 peer-checked:text-white peer-checked:shadow-md flex items-center justify-center gap-2.5 text-sm font-cute font-bold transition">
                   <i class="fa-solid fa-people-carry-box text-xl"></i>
                   <span>มีคนลง</span>
                 </div>
               </label>
-              <label class="cursor-pointer">
-                <input type="radio" name="unloader" value="ไม่มี" class="peer sr-only" onchange="calculateLiveRate()">
+              <label for="unloader-no" class="cursor-pointer">
+                <input type="radio" id="unloader-no" name="unloader" value="ไม่มี" class="peer sr-only" onchange="calculateLiveRate()">
                 <div class="p-3 rounded-2xl border-2 border-[#A9A9A9] bg-[#808080] text-gray-100 peer-checked:border-white peer-checked:bg-[#F8F9FA] peer-checked:text-gray-900 peer-checked:shadow-md flex items-center justify-center gap-2.5 text-sm font-cute font-bold transition">
                   <i class="fa-solid fa-user-slash text-xl"></i>
                   <span>ไม่มีคนลง</span>
@@ -424,7 +423,7 @@
                 ระยะทางตามแมพ <span class="text-rose-300">*</span>
               </label>
               <div class="relative flex items-center">
-                <input type="number" id="input-distance" min="0" max="500" step="0.01" placeholder="เช่น 100" required
+                <input type="number" id="input-distance" name="input-distance" min="0" max="500" step="0.01" placeholder="เช่น 100" required
                   oninput="calculateLiveRate(); updateCartoonMapFromForm();"
                   class="w-full pl-3.5 pr-12 py-2.5 rounded-2xl border-2 border-[#A9A9A9] text-sm font-bold text-gray-900 bg-[#F8F9FA] placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-emerald-400 transition">
                 <span class="absolute right-3.5 text-xs font-semibold text-[#696969]">km</span>
@@ -436,7 +435,7 @@
                 ราคาน้ำมัน <span class="text-rose-300">*</span>
               </label>
               <div class="relative flex items-center">
-                <input type="number" id="input-fuel" min="24.01" max="55.00" step="0.01" placeholder="เช่น 41.05" required
+                <input type="number" id="input-fuel" name="input-fuel" min="24.01" max="55.00" step="0.01" placeholder="เช่น 41.05" required
                   oninput="calculateLiveRate()"
                   onblur="formatFuelInput()"
                   class="w-full pl-3.5 pr-16 py-2.5 rounded-2xl border-2 border-[#A9A9A9] text-sm font-bold text-gray-900 bg-[#F8F9FA] placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-emerald-400 transition">
@@ -447,8 +446,8 @@
 
           <!-- ตัวเลือกพิเศษ: เที่ยวนี้ยังไม่คำนวณ (รอรวมระยะทางกับวันอื่น) -->
           <div class="bg-[#5a5a5a] rounded-2xl p-3 border border-[#A9A9A9]">
-            <label class="flex items-start gap-2.5 cursor-pointer select-none">
-              <input type="checkbox" id="input-is-pending" onchange="calculateLiveRate()" class="mt-0.5 w-4 h-4 accent-amber-400 rounded cursor-pointer">
+            <label for="input-is-pending" class="flex items-start gap-2.5 cursor-pointer select-none">
+              <input type="checkbox" id="input-is-pending" name="input-is-pending" onchange="calculateLiveRate()" class="mt-0.5 w-4 h-4 accent-amber-400 rounded cursor-pointer">
               <div class="text-xs">
                 <span class="font-bold text-amber-300">ยังคำนวณไม่ได้ (รอรวมระยะทางกับเที่ยววันอื่น)</span>
                 <p class="text-[11px] text-gray-300 mt-0.5">ติ๊กช่องนี้หากเที่ยวนี้ระยะทางยังไม่ถึงเกณฑ์ หรือต้องรอพ่วงกับเที่ยววันถัดไป</p>
@@ -466,7 +465,7 @@
                 <span class="absolute inset-y-0 left-3.5 flex items-center text-amber-600">
                   <i class="fa-solid fa-box-open text-base"></i>
                 </span>
-                <input type="number" id="input-return-fee" min="0" step="1" placeholder="0"
+                <input type="number" id="input-return-fee" name="input-return-fee" min="0" step="1" placeholder="0"
                   oninput="calculateLiveRate()"
                   class="w-full pl-10 pr-12 py-2.5 rounded-2xl border-2 border-[#A9A9A9] text-sm font-bold text-amber-800 bg-[#F8F9FA] placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-amber-400 transition">
                 <span class="absolute right-3.5 text-xs font-semibold text-[#696969]">บาท</span>
@@ -482,7 +481,7 @@
                   <span class="absolute inset-y-0 left-3 flex items-center text-rose-600">
                     <i class="fa-solid fa-location-dot text-base"></i>
                   </span>
-                  <input type="url" id="input-map" placeholder="https://maps.app..."
+                  <input type="url" id="input-map" name="input-map" placeholder="https://maps.app..."
                     oninput="updateCartoonMapFromForm()"
                     class="w-full pl-9 pr-2.5 py-2.5 rounded-2xl border-2 border-[#A9A9A9] text-sm text-gray-900 bg-[#F8F9FA] placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-emerald-400 transition">
                 </div>
@@ -498,7 +497,7 @@
             <label for="input-note" class="block text-xs font-semibold text-gray-100 mb-1.5">
               หมายเหตุเพิ่มเติม <span class="text-gray-300 font-normal">(ถ้ามี)</span>
             </label>
-            <input type="text" id="input-note" placeholder="เช่น มีขนสินค้ากลับจากคลองม่วง +200"
+            <input type="text" id="input-note" name="input-note" placeholder="เช่น มีขนสินค้ากลับจากคลองม่วง +200"
               class="w-full px-3.5 py-2.5 rounded-2xl border-2 border-[#A9A9A9] text-sm text-gray-900 bg-[#F8F9FA] placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-emerald-400 transition">
           </div>
 
@@ -516,18 +515,18 @@
 
             <div class="grid grid-cols-2 gap-2.5">
               <div class="bg-white rounded-2xl p-2.5 border border-[#D3D3D3]">
-                <p class="text-[11px] text-[#696969]">ช่วงระยะทาง</p>
+                <p class="text-[11px] text-[#696969]">ช่วงระยะทาง (คอลัมน์ B)</p>
                 <p id="calc-dist-range" class="text-sm font-bold text-gray-800 mt-0.5">-</p>
               </div>
               <div class="bg-white rounded-2xl p-2.5 border border-[#D3D3D3]">
-                <p class="text-[11px] text-[#696969]">ช่วงราคาน้ำมัน</p>
+                <p class="text-[11px] text-[#696969]">ช่วงราคาน้ำมัน (คอลัมน์ C)</p>
                 <p id="calc-fuel-range" class="text-sm font-bold text-gray-800 mt-0.5">-</p>
               </div>
             </div>
 
             <div class="grid grid-cols-2 gap-2.5 pt-2 border-t border-[#D3D3D3]">
               <div class="bg-white rounded-2xl p-3 border border-[#D3D3D3]">
-                <p class="text-[11px] text-[#696969]">อัตราจ่ายตามเรท</p>
+                <p class="text-[11px] text-[#696969]">อัตราจ่ายตามเรท (คอลัมน์ D)</p>
                 <div class="flex items-baseline gap-1 mt-0.5">
                   <span id="calc-payout-rate" class="text-lg font-cute font-bold text-gray-800">0.00</span>
                   <span class="text-xs text-[#696969]">บ.</span>
@@ -559,10 +558,8 @@
         </form>
       </section>
 
-      <!-- RIGHT: ตารางรายการวิ่งรถ (7 cols) -->
+      <!-- RIGHT: ตารางรายการวิ่งรถ -->
       <div class="xl:col-span-7 space-y-5">
-
-        <!-- ตารางรายการวิ่งรถ -->
         <section class="bg-[#F8F9FA] rounded-3xl border-2 border-[#C0C0C0] shadow-xl overflow-hidden flex flex-col">
 
           <!-- แถบแจ้งเตือนเที่ยววิ่งที่ยังไม่ได้รวมระยะทาง (Pending Distance Trips) -->
@@ -602,9 +599,8 @@
               <div class="flex items-center gap-2 bg-white px-3.5 py-2 rounded-2xl border-2 border-[#A9A9A9] shadow-sm">
                 <i class="fa-solid fa-calendar-check text-lg text-[#696969]"></i>
                 <label for="cycle-selector" class="text-xs font-semibold text-[#696969] whitespace-nowrap">เลือกรอบวันที่จ่าย:</label>
-                <select id="cycle-selector" onchange="handleCycleChange()"
+                <select id="cycle-selector" name="cycle-selector" onchange="handleCycleChange()"
                   class="bg-transparent text-xs sm:text-sm font-cute font-bold text-gray-800 focus:outline-none cursor-pointer pr-2">
-                  <!-- Populate via JS -->
                 </select>
               </div>
             </div>
@@ -615,12 +611,12 @@
                 <span class="absolute inset-y-0 left-3.5 flex items-center text-[#696969]">
                   <i class="fa-solid fa-magnifying-glass text-sm"></i>
                 </span>
-                <input type="text" id="search-input" placeholder="ค้นหาสถานที่ส่ง, หมายเหตุ, วันที่..."
+                <input type="text" id="search-input" name="search-input" placeholder="ค้นหาสถานที่ส่ง, หมายเหตุ, วันที่..."
                   oninput="renderTripsTable()"
                   class="w-full pl-9 pr-3.5 py-2 rounded-2xl bg-white border border-[#A9A9A9] text-xs text-gray-800 placeholder-gray-400 focus:outline-none focus:border-[#696969]">
               </div>
 
-              <select id="filter-unloader" onchange="renderTripsTable()"
+              <select id="filter-unloader" name="filter-unloader" onchange="renderTripsTable()"
                 class="px-3.5 py-2 rounded-2xl bg-white border border-[#A9A9A9] text-xs font-medium text-gray-700 focus:outline-none focus:border-[#696969] cursor-pointer">
                 <option value="ALL">คนลง: ทั้งหมด</option>
                 <option value="มี">เฉพาะ: มีคนลง</option>
@@ -650,7 +646,6 @@
                 </tr>
               </thead>
               <tbody id="trips-tbody" class="divide-y divide-[#D3D3D3] text-xs sm:text-sm bg-white">
-                <!-- Rows populated via JS -->
               </tbody>
             </table>
           </div>
@@ -671,9 +666,9 @@
   <!-- ======================================================================= -->
   <!-- VIEW 2: คำนวณเรทรถ (รับงานนอก - เจ้าของรถขับเอง)                          -->
   <!-- ======================================================================= -->
-  <main id="view-external" class="hidden flex-1 max-w-[1680px] w-full mx-auto px-4 sm:px-6 py-6 space-y-6">
+  <main id="view-external" class="hidden flex-1 max-w-[1680px] w-full mx-auto px-3 sm:px-6 py-4 sm:py-6 space-y-5">
 
-  <!-- ล็อกแถวการ์ดสรุปยอดด้านบนไว้ตลอดเวลาที่เลื่อนกรอกตารางคำนวณ -->
+    <!-- ล็อกแถวการ์ดสรุปยอดด้านบนไว้ตลอดเวลาที่เลื่อนกรอกตารางคำนวณ -->
     <section class="sticky top-0 z-20 bg-[#C0C0C0]/95 backdrop-blur-md py-2 -mx-3 px-3 sm:-mx-6 sm:px-6 border-b border-[#A9A9A9] shadow-sm">
       <div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3.5">
         <!-- Card 1: ค่าน้ำมันที่คำนวณได้ -->
@@ -765,14 +760,14 @@
               <label for="ext-job-title" class="block text-xs font-bold text-gray-700 mb-1">
                 ชื่องาน / ลูกค้า / เส้นทาง <span class="text-[#696969] font-normal">(ถ้าต้องการบันทึก)</span>
               </label>
-              <input type="text" id="ext-job-title" placeholder="เช่น รับงานนอก ปากช่อง - ชลบุรี"
+              <input type="text" id="ext-job-title" name="ext-job-title" placeholder="เช่น รับงานนอก ปากช่อง - ชลบุรี"
                 class="w-full px-3.5 py-2 rounded-xl bg-white border border-[#A9A9A9] text-sm text-gray-800 focus:outline-none focus:border-[#696969]">
             </div>
             <div>
               <label for="ext-job-date" class="block text-xs font-bold text-gray-700 mb-1">
                 วันที่วิ่งงาน / เสนอราคา
               </label>
-              <input type="date" id="ext-job-date"
+              <input type="date" id="ext-job-date" name="ext-job-date"
                 class="w-full px-3.5 py-2 rounded-xl bg-white border border-[#A9A9A9] text-sm text-gray-800 focus:outline-none focus:border-[#696969]">
             </div>
           </div>
@@ -789,10 +784,10 @@
               <tbody class="divide-y divide-[#D3D3D3] text-xs sm:text-sm">
                 <tr class="hover:bg-gray-50">
                   <td class="py-2.5 px-4 font-semibold text-gray-800 border-r border-[#D3D3D3]">
-                    <i class="fa-solid fa-route text-[#696969] mr-2"></i>ระยะทางไป-กลับ (กม.)
+                    <label for="ext-distance" class="cursor-pointer"><i class="fa-solid fa-route text-[#696969] mr-2"></i>ระยะทางไป-กลับ (กม.)</label>
                   </td>
                   <td class="py-2 px-3 bg-orange-100/80 border-r border-[#D3D3D3]">
-                    <input type="number" id="ext-distance" value="360" min="0" step="any" oninput="calculateExternalRate()"
+                    <input type="number" id="ext-distance" name="ext-distance" value="360" min="0" step="any" oninput="calculateExternalRate()"
                       class="w-full px-3 py-1.5 rounded-xl bg-white/90 border border-orange-300 text-right font-bold text-gray-900 focus:outline-none focus:ring-2 focus:ring-orange-400">
                   </td>
                   <td class="py-2.5 px-4 text-xs text-[#696969]">กรอกระยะทางรวม</td>
@@ -800,10 +795,10 @@
 
                 <tr class="hover:bg-gray-50">
                   <td class="py-2.5 px-4 font-semibold text-gray-800 border-r border-[#D3D3D3]">
-                    <i class="fa-solid fa-gauge-high text-[#696969] mr-2"></i>อัตราสิ้นเปลือง (กม./ลิตร)
+                    <label for="ext-consumption" class="cursor-pointer"><i class="fa-solid fa-gauge-high text-[#696969] mr-2"></i>อัตราสิ้นเปลือง (กม./ลิตร)</label>
                   </td>
                   <td class="py-2 px-3 bg-orange-100/80 border-r border-[#D3D3D3]">
-                    <input type="number" id="ext-consumption" value="12" min="0.1" step="any" oninput="calculateExternalRate()"
+                    <input type="number" id="ext-consumption" name="ext-consumption" value="12" min="0.1" step="any" oninput="calculateExternalRate()"
                       class="w-full px-3 py-1.5 rounded-xl bg-white/90 border border-orange-300 text-right font-bold text-gray-900 focus:outline-none focus:ring-2 focus:ring-orange-400">
                   </td>
                   <td class="py-2.5 px-4 text-xs text-[#696969]">กรอกอัตรากินน้ำมันของรถ</td>
@@ -811,10 +806,10 @@
 
                 <tr class="hover:bg-gray-50">
                   <td class="py-2.5 px-4 font-semibold text-gray-800 border-r border-[#D3D3D3]">
-                    <i class="fa-solid fa-gas-pump text-[#696969] mr-2"></i>ราคาน้ำมันปัจจุบัน (บาท/ลิตร)
+                    <label for="ext-fuel-price" class="cursor-pointer"><i class="fa-solid fa-gas-pump text-[#696969] mr-2"></i>ราคาน้ำมันปัจจุบัน (บาท/ลิตร)</label>
                   </td>
                   <td class="py-2 px-3 bg-orange-100/80 border-r border-[#D3D3D3]">
-                    <input type="number" id="ext-fuel-price" value="39.60" min="0" step="0.01" oninput="calculateExternalRate()"
+                    <input type="number" id="ext-fuel-price" name="ext-fuel-price" value="39.60" min="0" step="0.01" oninput="calculateExternalRate()"
                       class="w-full px-3 py-1.5 rounded-xl bg-white/90 border border-orange-300 text-right font-bold text-gray-900 focus:outline-none focus:ring-2 focus:ring-orange-400">
                   </td>
                   <td class="py-2.5 px-4 text-xs text-[#696969]">กรอกราคาน้ำมัน ณ วันที่วิ่งงาน</td>
@@ -822,10 +817,10 @@
 
                 <tr class="hover:bg-gray-50">
                   <td class="py-2.5 px-4 font-semibold text-gray-800 border-r border-[#D3D3D3]">
-                    <i class="fa-solid fa-wrench text-[#696969] mr-2"></i>ค่าสึกหรอ / บำรุงรักษา (บาท)
+                    <label for="ext-maintenance" class="cursor-pointer"><i class="fa-solid fa-wrench text-[#696969] mr-2"></i>ค่าสึกหรอ / บำรุงรักษา (บาท)</label>
                   </td>
                   <td class="py-2 px-3 bg-orange-100/80 border-r border-[#D3D3D3]">
-                    <input type="number" id="ext-maintenance" value="500" min="0" step="any" oninput="calculateExternalRate()"
+                    <input type="number" id="ext-maintenance" name="ext-maintenance" value="500" min="0" step="any" oninput="calculateExternalRate()"
                       class="w-full px-3 py-1.5 rounded-xl bg-white/90 border border-orange-300 text-right font-bold text-gray-900 focus:outline-none focus:ring-2 focus:ring-orange-400">
                   </td>
                   <td class="py-2.5 px-4 text-xs text-[#696969]">ค่าเสื่อม/เปลี่ยนถ่ายน้ำมันเครื่อง</td>
@@ -833,10 +828,10 @@
 
                 <tr class="hover:bg-gray-50">
                   <td class="py-2.5 px-4 font-semibold text-gray-800 border-r border-[#D3D3D3]">
-                    <i class="fa-solid fa-road-barrier text-[#696969] mr-2"></i>ค่าทางด่วน (บาท)
+                    <label for="ext-toll" class="cursor-pointer"><i class="fa-solid fa-road-barrier text-[#696969] mr-2"></i>ค่าทางด่วน (บาท)</label>
                   </td>
                   <td class="py-2 px-3 bg-white border-r border-[#D3D3D3]">
-                    <input type="number" id="ext-toll" value="0" min="0" step="any" oninput="calculateExternalRate()"
+                    <input type="number" id="ext-toll" name="ext-toll" value="0" min="0" step="any" oninput="calculateExternalRate()"
                       class="w-full px-3 py-1.5 rounded-xl bg-[#F8F9FA] border border-[#C0C0C0] text-right font-bold text-gray-900 focus:outline-none focus:ring-2 focus:ring-[#696969]">
                   </td>
                   <td class="py-2.5 px-4 text-xs text-[#696969]">ค่าผ่านทาง (ถ้ามี)</td>
@@ -844,10 +839,10 @@
 
                 <tr class="hover:bg-gray-50">
                   <td class="py-2.5 px-4 font-semibold text-gray-800 border-r border-[#D3D3D3]">
-                    <i class="fa-solid fa-percent text-[#696969] mr-2"></i>กำไร / ค่าแรงที่ต้องการ (%)
+                    <label for="ext-profit-pct" class="cursor-pointer"><i class="fa-solid fa-percent text-[#696969] mr-2"></i>กำไร / ค่าแรงที่ต้องการ (%)</label>
                   </td>
                   <td class="py-2 px-3 bg-white border-r border-[#D3D3D3]">
-                    <input type="number" id="ext-profit-pct" value="30" min="0" step="any" oninput="calculateExternalRate(true)"
+                    <input type="number" id="ext-profit-pct" name="ext-profit-pct" value="30" min="0" step="any" oninput="calculateExternalRate(true)"
                       class="w-full px-3 py-1.5 rounded-xl bg-[#F8F9FA] border border-[#C0C0C0] text-right font-bold text-gray-900 focus:outline-none focus:ring-2 focus:ring-[#696969]">
                   </td>
                   <td class="py-2.5 px-4 text-xs text-[#696969]">บวก % กำไร/ค่าแรงคนขับจากต้นทุนรถ</td>
@@ -877,16 +872,16 @@
 
                 <tr class="bg-amber-100/90">
                   <td class="py-3 px-4 font-cute font-bold text-amber-950 border-r border-amber-300">
-                    ราคาแนะนำเสนอลูกค้า (บาท)
+                    <label for="ext-quote-price" class="cursor-pointer">ราคาแนะนำเสนอลูกค้า (บาท)</label>
                   </td>
                   <td class="py-2.5 px-3 bg-amber-200/90 border-r border-amber-300">
-                    <input type="number" id="ext-quote-price" value="2200" min="0" step="any" oninput="onManualQuoteChange()"
+                    <input type="number" id="ext-quote-price" name="ext-quote-price" value="2200" min="0" step="any" oninput="onManualQuoteChange()"
                       class="w-full px-3 py-1.5 rounded-xl bg-white border-2 border-amber-400 text-right font-cute font-bold text-amber-950 text-base focus:outline-none focus:ring-2 focus:ring-amber-500">
                   </td>
                   <td class="py-2.5 px-4 text-xs text-amber-900">
                     <div class="flex flex-wrap items-center gap-1.5">
-                      <label class="inline-flex items-center gap-1 cursor-pointer select-none font-medium">
-                        <input type="checkbox" id="ext-round-hundred" checked onchange="calculateExternalRate(true)" class="accent-amber-600 w-3.5 h-3.5">
+                      <label for="ext-round-hundred" class="inline-flex items-center gap-1 cursor-pointer select-none font-medium">
+                        <input type="checkbox" id="ext-round-hundred" name="ext-round-hundred" checked onchange="calculateExternalRate(true)" class="accent-amber-600 w-3.5 h-3.5">
                         <span>ปัดขึ้นหลักร้อย</span>
                       </label>
                       <span id="ext-exact-quote-hint" class="text-[11px] text-amber-800">(ตรงตัว: 2,194.40)</span>
@@ -901,9 +896,11 @@
                 </tr>
 
                 <tr>
-                  <td class="py-2.5 px-4 italic font-semibold text-gray-700 border-r border-[#D3D3D3]">หัก ค่าน้ำมัน (บาท)</td>
+                  <td class="py-2.5 px-4 italic font-semibold text-gray-700 border-r border-[#D3D3D3]">
+                    <label for="ext-deduct-fuel" class="cursor-pointer">หัก ค่าน้ำมัน (บาท)</label>
+                  </td>
                   <td class="py-2 px-3 border-r border-[#D3D3D3]">
-                    <input type="number" id="ext-deduct-fuel" value="1500" min="0" step="any" oninput="recalcExternalNetOnly()"
+                    <input type="number" id="ext-deduct-fuel" name="ext-deduct-fuel" value="1500" min="0" step="any" oninput="recalcExternalNetOnly()"
                       class="w-full px-3 py-1.5 rounded-xl bg-[#F8F9FA] border border-[#C0C0C0] text-right font-bold text-rose-700 focus:outline-none focus:ring-2 focus:ring-[#696969]">
                   </td>
                   <td class="py-2.5 px-4 text-xs">
@@ -914,9 +911,11 @@
                 </tr>
 
                 <tr>
-                  <td class="py-2.5 px-4 italic font-semibold text-gray-700 border-r border-[#D3D3D3]">หัก ค่าใช้จ่ายอื่นๆ (บาท)</td>
+                  <td class="py-2.5 px-4 italic font-semibold text-gray-700 border-r border-[#D3D3D3]">
+                    <label for="ext-deduct-other" class="cursor-pointer">หัก ค่าใช้จ่ายอื่นๆ (บาท)</label>
+                  </td>
                   <td class="py-2 px-3 border-r border-[#D3D3D3]">
-                    <input type="number" id="ext-deduct-other" value="0" min="0" step="any" oninput="recalcExternalNetOnly()"
+                    <input type="number" id="ext-deduct-other" name="ext-deduct-other" value="0" min="0" step="any" oninput="recalcExternalNetOnly()"
                       class="w-full px-3 py-1.5 rounded-xl bg-[#F8F9FA] border border-[#C0C0C0] text-right font-bold text-rose-700 focus:outline-none focus:ring-2 focus:ring-[#696969]">
                   </td>
                   <td class="py-2.5 px-4 text-xs text-[#696969]">เช่น ค่าเด็กติดรถ / ค่าจอด / ค่าทางด่วน</td>
@@ -1066,7 +1065,7 @@
       </div>
     </section>
   </main>
-  
+
   <!-- ======================================================================= -->
   <!-- MODAL 1: รวมระยะทางเที่ยววิ่งที่ค้างอยู่                                  -->
   <!-- ======================================================================= -->
@@ -1097,7 +1096,7 @@
           <label for="merge-target-select" class="block text-xs font-bold text-gray-700 mb-1.5">
             เลือกเที่ยวปลายทางที่ต้องการรวมระยะทางเข้าไป:
           </label>
-          <select id="merge-target-select" class="w-full p-3 rounded-2xl bg-white border-2 border-[#A9A9A9] text-xs sm:text-sm font-medium text-gray-800 focus:outline-none focus:border-[#696969]">
+          <select id="merge-target-select" name="merge-target-select" class="w-full p-3 rounded-2xl bg-white border-2 border-[#A9A9A9] text-xs sm:text-sm font-medium text-gray-800 focus:outline-none focus:border-[#696969]">
           </select>
         </div>
 
@@ -1190,8 +1189,8 @@
 
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
             <div class="sm:col-span-2">
-              <label class="block text-[11px] font-bold text-[#696969] mb-1">Google Sheet ID</label>
-              <input type="text" id="gsheet-id-input" value="1I1e9YidtB8Qe1Q-gd2ga83R82IeUT0C2dsIkLVl8tl8"
+              <label for="gsheet-id-input" class="block text-[11px] font-bold text-[#696969] mb-1">Google Sheet ID</label>
+              <input type="text" id="gsheet-id-input" name="gsheet-id-input" value="1I1e9YidtB8Qe1Q-gd2ga83R82IeUT0C2dsIkLVl8tl8"
                 class="w-full px-3 py-2 rounded-xl bg-[#F8F9FA] border border-[#A9A9A9] text-xs font-mono text-gray-800">
             </div>
             <div class="flex items-end">
@@ -1211,12 +1210,12 @@
         <div class="bg-white rounded-2xl p-4 border-2 border-[#C0C0C0] space-y-3">
           <h4 class="font-cute font-bold text-gray-800 text-sm flex items-center gap-2">
             <span class="w-6 h-6 rounded-full bg-emerald-600 text-white text-xs flex items-center justify-center">2</span>
-            ตั้งค่าให้หน้าเว็บส่งข้อมูลใหม่กลับไปลง Google Sheet อัตโนมัติ (ไม่บังคับ)
+            ตั้งค่าให้หน้าเว็บส่งข้อมูลใหม่กลับไปลง Google Sheet อัตโนมัติ
           </h4>
           <div>
-            <label class="block text-[11px] font-bold text-[#696969] mb-1">Web App URL จาก Google Apps Script (วางลิงก์ที่ Deploy แล้ว)</label>
+            <label for="gsheet-webapp-url" class="block text-[11px] font-bold text-[#696969] mb-1">Web App URL จาก Google Apps Script (วางลิงก์ที่ Deploy แล้ว)</label>
             <div class="flex gap-2">
-              <input type="url" id="gsheet-webapp-url" placeholder="https://script.google.com/macros/s/...../exec"
+              <input type="url" id="gsheet-webapp-url" name="gsheet-webapp-url" placeholder="https://script.google.com/macros/s/...../exec"
                 class="flex-1 px-3 py-2 rounded-xl bg-[#F8F9FA] border border-[#A9A9A9] text-xs text-gray-800">
               <button type="button" onclick="saveAppsScriptUrl()"
                 class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-cute font-bold text-xs cursor-pointer">
@@ -1237,17 +1236,97 @@
                   <i class="fa-solid fa-copy mr-1"></i>คัดลอกโค้ด
                 </button>
                 <pre id="apps-script-code" class="bg-gray-900 text-emerald-300 p-3 rounded-xl overflow-x-auto text-[11px] leading-relaxed font-mono">function doPost(e) {
+  return handleWrite(e.postData ? e.postData.contents : "{}");
+}
+
+function doGet(e) {
+  if (e && e.parameter && e.parameter.payload) {
+    return handleWrite(e.parameter.payload);
+  }
+  return ContentService.createTextOutput(JSON.stringify({ status: "ready" }))
+    .setMimeType(ContentService.MimeType.JSON);
+}
+
+function handleWrite(rawJson) {
   var ss = SpreadsheetApp.openById("1I1e9YidtB8Qe1Q-gd2ga83R82IeUT0C2dsIkLVl8tl8");
   var sheet = ss.getSheetByName("รอบปัจจุบัน") || ss.getSheets()[0];
-  var data = JSON.parse(e.postData.contents);
-  sheet.appendRow([
-    data.date, data.driver, data.plate, data.origin, data.destinations,
-    data.weight, data.stops, data.unloader, data.distance, data.distance,
-    data.fuelPrice, data.mapUrl, data.distRange, data.fuelRange,
-    data.payoutRate, data.note
-  ]);
-  return ContentService.createTextOutput(JSON.stringify({ status: "ok" }))
+  var data = JSON.parse(rawJson);
+  var action = data.action || "upsert";
+
+  var colA = sheet.getRange("A:A").getValues();
+  var matchRow = -1;
+  var searchKey = normalizeDateKey(data.originalDate || data.date);
+
+  if (searchKey) {
+    for (var i = 2; i < colA.length; i++) {
+      if (normalizeDateKey(colA[i][0]) === searchKey) {
+        matchRow = i + 1;
+        break;
+      }
+    }
+  }
+
+  if (action === "delete") {
+    if (matchRow !== -1) sheet.deleteRow(matchRow);
+    return ContentService.createTextOutput(JSON.stringify({ status: "deleted", row: matchRow }))
+      .setMimeType(ContentService.MimeType.JSON);
+  }
+
+  var targetRow = matchRow;
+  if (targetRow === -1) {
+    targetRow = 3;
+    for (var j = colA.length - 1; j >= 2; j--) {
+      if (colA[j][0] !== "" && colA[j][0] !== null) {
+        targetRow = j + 2;
+        break;
+      }
+    }
+  }
+
+  var dtFormatted = data.date ? String(data.date).replace("T", " ") : "";
+  var fullNote = data.note || "";
+  if (Number(data.returnFee) > 0 && fullNote.indexOf("+") === -1) {
+    fullNote = (fullNote ? fullNote + "\n" : "") + "มีขนสินค้ากลับ +" + data.returnFee;
+  }
+
+  var rowValues = [[
+    dtFormatted,
+    data.driver || "ก้า",
+    data.plate || "ผอ 9836",
+    data.origin || "ตังนำปากช่อง",
+    data.destinations || "",
+    Number(data.weight) || 0,
+    Number(data.stops) || 0,
+    data.unloader || "ไม่มี",
+    Number(data.distance) || 0,
+    Number(data.distance) || 0,
+    Number(data.fuelPrice) || 0,
+    data.mapUrl || "",
+    data.isPending ? "" : (data.distRange || ""),
+    data.fuelRange || "",
+    data.isPending ? "" : (Number(data.payoutRate) || 0),
+    fullNote
+  ]];
+
+  sheet.getRange(targetRow, 1, 1, 16).setValues(rowValues);
+
+  return ContentService.createTextOutput(JSON.stringify({ status: "ok", row: targetRow }))
     .setMimeType(ContentService.MimeType.JSON);
+}
+
+function normalizeDateKey(val) {
+  if (!val) return "";
+  if (Object.prototype.toString.call(val) === "[object Date]" && !isNaN(val)) {
+    return Utilities.formatDate(val, "Asia/Bangkok", "yyyy-MM-dd'T'HH:mm");
+  }
+  var s = String(val).trim().replace(" ", "T");
+  var m = s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})T(\d{1,2}):(\d{2})/);
+  if (m) {
+    var yr = parseInt(m[3], 10);
+    if (yr > 2500) yr -= 543;
+    return yr + "-" + ("0" + m[2]).slice(-2) + "-" + ("0" + m[1]).slice(-2) + "T" + ("0" + m[4]).slice(-2) + ":" + m[5];
+  }
+  return s.slice(0, 16);
 }</pre>
               </div>
             </div>
@@ -1375,7 +1454,7 @@
       { id: "curr-13", date: "2026-11-25T10:17", driver: "ก้า", plate: "ผอ 9836", origin: "ตังนำปากช่อง", destinations: "1)ชาวเกษตร หนองคุ้ม\n2)ชาวเกษตร คลองม่วง\n3)คุณปิยะดา แสงอุทัย\n4)คุณสกล ภัทรานุกรม(คุณอ๊อด)", stops: 4, weight: 3600, unloader: "ไม่มี", distance: 90, fuelPrice: 39.60, returnFee: 0, mapUrl: "https://maps.app.goo.gl/X2UofaGTXK9Na9EMA?g_st=ic", distRange: "81-110", fuelRange: "39.01-40.00", payoutRate: 2769.4, note: "", isPending: false }
     ];
 
-    // ข้อมูลประวัติย้อนหลังตามวันที่จ่าย (ชีท "ประวัติ")
+    // ข้อมูลประวัติย้อนหลังตามวันที่จ่าย (ชีท "ประวัติ" - จบรอบทั้งหมดแล้ว)
     let HISTORY_CYCLES = [
       {
         payDate: "15/11/2569",
@@ -1390,7 +1469,7 @@
           { id: "h-1511-7", date: "2026-10-31T09:30", driver: "ก้า", plate: "ผอ 9836", origin: "ตังนำปากช่อง", destinations: "1) ชาวเกษตร มะเกลือเก่า\n2) ธนกฤติการเกษตร\n3) รุ่งการเกษตร\n4) สร้อยทองรุ่งเรืองการเกษตร\n5) ชาวเกษตร ด่านขุนทด\n6) ลิ้มเจริญ ด่านขุนทด\n7) ชาวเกษตร ห้วยบง", stops: 7, weight: 3100, unloader: "มี", distance: 176, fuelPrice: 42.80, returnFee: 0, mapUrl: "https://maps.app.goo.gl/piAC5NVs9NSYtrsD7", distRange: "171-200", fuelRange: "42.01-43.00", payoutRate: 4566.6, note: "", isPending: false },
           { id: "h-1511-8", date: "2026-11-02T08:42", driver: "ก้า", plate: "ผอ 9836", origin: "ตังนำปากช่อง", destinations: "1) สราวุธ กึ่งกลาง\n2) ร้านพรเจริญ คลินิกเกษตร", stops: 2, weight: 3300, unloader: "มี", distance: 171, fuelPrice: 42.80, returnFee: 0, mapUrl: "https://maps.app.goo.gl/barqLSLFgdce6vCe7?g_st=ac", distRange: "171-200", fuelRange: "42.01-43.00", payoutRate: 4566.6, note: "", isPending: false },
           { id: "h-1511-9", date: "2026-11-03T08:50", driver: "ก้า", plate: "ผอ 9836", origin: "ตังนำปากช่อง", destinations: "1) ลานมันนพมาศ", stops: 1, weight: 3250, unloader: "ไม่มี", distance: 112, fuelPrice: 42.80, returnFee: 0, mapUrl: "https://maps.app.goo.gl/2o1UJvbCKZVPmmh58?g_st=ac", distRange: "111-140", fuelRange: "42.01-43.00", payoutRate: 3304.0, note: "รวมระยะทาง 37 + 75 km", isPending: false },
-          { id: "h-1511-10", date: "2026-11-04T08:24", driver: "ก้า", plate: "ผอ 9836", origin: "ตังนำปากช่อง", destinations: "1) ร้านฮวดชัยเกษตีภัณฑ์\n2) ชาวเกษตร หนองผักหนอก\n3) ชาวเกษตร สวนมะเดื่อ\n4) ร้านป.เกษตรเเละการค้า", stops: 4, weight: 3600, unloader: "ไม่มี", distance: 75, fuelPrice: 42.80, returnFee: 0, mapUrl: "https://maps.app.goo.gl/e1rB2M2sctU6iunQ6?g_st=ac", distRange: "-", fuelRange: "42.01-43.00", payoutRate: 0, note: "นำไปรวมระยะทางกับวันที่ 03/11", isPending: true },
+          { id: "h-1511-10", date: "2026-11-04T08:24", driver: "ก้า", plate: "ผอ 9836", origin: "ตังนำปากช่อง", destinations: "1) ร้านฮวดชัยเกษตีภัณฑ์\n2) ชาวเกษตร หนองผักหนอก\n3) ชาวเกษตร สวนมะเดื่อ\n4) ร้านป.เกษตรเเละการค้า", stops: 4, weight: 3600, unloader: "ไม่มี", distance: 75, fuelPrice: 42.80, returnFee: 0, mapUrl: "https://maps.app.goo.gl/e1rB2M2sctU6iunQ6?g_st=ac", distRange: "-", fuelRange: "42.01-43.00", payoutRate: 0, note: "จบเที่ยว (นำไปรวมระยะทางกับวันที่ 03/11 แล้ว)", isPending: false },
           { id: "h-1511-11", date: "2026-11-05T08:38", driver: "ก้า", plate: "ผอ 9836", origin: "ตังนำปากช่อง", destinations: "1) เล็ก แนบสนิท\n2) ชาวเกษตร ชุมพวง\n3) ตั้งเคี่ยงเส็ง อะโกรเทรด\n4) ณาณาเกษตรภัณฑ์\n5) ชาวเกษตร ประทาย", stops: 5, weight: 3100, unloader: "ไม่มี", distance: 248, fuelPrice: 42.80, returnFee: 0, mapUrl: "https://maps.app.goo.gl/oBVScY227dB8gySQ9?g_st=ac", distRange: "231-260", fuelRange: "42.01-43.00", payoutRate: 5003.2, note: "", isPending: false },
           { id: "h-1511-12", date: "2026-11-06T09:48", driver: "ก้า", plate: "ผอ 9836", origin: "ตังนำปากช่อง", destinations: "1) ร้านพูนณรงค์\n2) ร้านนครการเกษตร\n3) ชาวเกษตร ดอนไพล\n4) ชาวเกษตร ครบุรี2\n5) ชาวเกษตร เสิงสาง", stops: 5, weight: 3300, unloader: "มี", distance: 207, fuelPrice: 42.05, returnFee: 0, mapUrl: "https://maps.app.goo.gl/PAn1TBD6xAtjKp5S8?g_st=ac", distRange: "201-230", fuelRange: "42.01-43.00", payoutRate: 4991.4, note: "", isPending: false },
           { id: "h-1511-13", date: "2026-11-07T09:12", driver: "ก้า", plate: "ผอ 9836", origin: "ตังนำปากช่อง", destinations: "1) ชาวเกษตร ดอนไพล\n2) ชาวเกษตร ครบุรี2", stops: 2, weight: 3700, unloader: "ไม่มี", distance: 121, fuelPrice: 42.05, returnFee: 0, mapUrl: "https://maps.app.goo.gl/RByuzrwe8oGELmin6?g_st=ic", distRange: "111-140", fuelRange: "42.01-43.00", payoutRate: 3304.0, note: "", isPending: false },
@@ -1405,12 +1484,12 @@
           { id: "h-3110-2", date: "2026-10-12T14:00", driver: "ก้า", plate: "ผอ 9836", origin: "ตังนำปากช่อง", destinations: "1)ร้าน89การเกษตร\n2)ประดิษฐ์ วงษา\n3)ชาวเกษตร หนองผักหนอก\n4)ร้านหนองผักแว่นการเกษตร\n5)ร้านเอนสารการเกษตร", stops: 5, weight: 3200, unloader: "มี", distance: 104, fuelPrice: 43.20, returnFee: 0, mapUrl: "https://maps.app.goo.gl/zE9oZnUyqR35yxsq5?g_st=ic", distRange: "81-110", fuelRange: "43.01-44.00", payoutRate: 3334.1, note: "", isPending: false },
           { id: "h-3110-3", date: "2026-10-13T10:11", driver: "ก้า", plate: "ผอ 9836", origin: "ตังนำปากช่อง", destinations: "1)คุณสราวุธ\n2)ชาวเกษตร ดอนแขวน\n3)ชาวเกษตร เสิงสาง", stops: 3, weight: 3500, unloader: "ไม่มี", distance: 165, fuelPrice: 43.20, returnFee: 0, mapUrl: "https://maps.app.goo.gl/2Ri8AyWeJrtky3Xe6?g_st=ac", distRange: "141-170", fuelRange: "43.01-44.00", payoutRate: 3776.2, note: "", isPending: false },
           { id: "h-3110-4", date: "2026-10-14T08:24", driver: "ก้า", plate: "ผอ 9836", origin: "ตังนำปากช่อง", destinations: "1)ชาวเกษตร หนองคุ้ม\n2)ศิริเกษตร วังน้ำเขียว\n3)ศิริเกษตร ปักธงชัย\n4)หจก.ชัชวาล", stops: 4, weight: 3400, unloader: "มี", distance: 137, fuelPrice: 43.20, returnFee: 0, mapUrl: "https://maps.app.goo.gl/Z3AiRZQm7axE73697?g_st=ac", distRange: "111-140", fuelRange: "43.01-44.00", payoutRate: 3764.3, note: "", isPending: false },
-          { id: "h-3110-5", date: "2026-10-14T15:19", driver: "ก้า", plate: "ผอ 9836", origin: "ตังนำปากช่อง", destinations: "ชาวเกษตร กุดม่วง", stops: 1, weight: 3200, unloader: "ไม่มี", distance: 74, fuelPrice: 43.20, returnFee: 0, mapUrl: "https://maps.app.goo.gl/kV1Rq5Pp2rR3wC3J7?g_st=ic", distRange: "-", fuelRange: "43.01-44.00", payoutRate: 0, note: "นำไปรวมระยะทางกับวันที่ 12/10", isPending: true },
+          { id: "h-3110-5", date: "2026-10-14T15:19", driver: "ก้า", plate: "ผอ 9836", origin: "ตังนำปากช่อง", destinations: "ชาวเกษตร กุดม่วง", stops: 1, weight: 3200, unloader: "ไม่มี", distance: 74, fuelPrice: 43.20, returnFee: 0, mapUrl: "https://maps.app.goo.gl/kV1Rq5Pp2rR3wC3J7?g_st=ic", distRange: "-", fuelRange: "43.01-44.00", payoutRate: 0, note: "จบเที่ยว (นำไปรวมระยะทางกับวันที่ 12/10 แล้ว)", isPending: false },
           { id: "h-3110-6", date: "2026-10-15T08:29", driver: "ก้า", plate: "ผอ 9836", origin: "ตังนำปากช่อง", destinations: "ร้านอินทุรัตน์การเกษตร", stops: 1, weight: 2900, unloader: "มี", distance: 168, fuelPrice: 43.20, returnFee: 0, mapUrl: "https://maps.app.goo.gl/5UPP1GQGD9SprJyL6?g_st=ac", distRange: "141-170", fuelRange: "43.01-44.00", payoutRate: 4194.5, note: "", isPending: false },
           { id: "h-3110-7", date: "2026-10-15T14:44", driver: "ก้า", plate: "ผอ 9836", origin: "ตังนำปากช่อง", destinations: "1)ชาวเกษตร หนองผักหนอก\n2)ชาวเกษตร สวนมะเดื่อ\n3)ร้านรุ่งเจริญทรัพย์\n4)ร้านป.เกษตรและการค้า", stops: 4, weight: 4000, unloader: "มี", distance: 108, fuelPrice: 43.20, returnFee: 0, mapUrl: "https://maps.app.goo.gl/5HviBJoZhMn34dD4A?g_st=ic", distRange: "81-110", fuelRange: "43.01-44.00", payoutRate: 3334.1, note: "รวมระยะทาง 75 + 33 km", isPending: false },
           { id: "h-3110-8", date: "2026-10-16T10:11", driver: "ก้า", plate: "ผอ 9836", origin: "ตังนำปากช่อง", destinations: "1)ชาวเกษตรโชคชัย\n2)สวนเคียงคอน\n3)พรเจริญคลินิค\n4)แตงทอง\n5)เซียนเกษตร\n6)ศิโรจน์", stops: 6, weight: 3900, unloader: "มี", distance: 204, fuelPrice: 43.20, returnFee: 0, mapUrl: "https://maps.app.goo.gl/knUT4Ew9kC4xsmz67?g_st=ac", distRange: "201-230", fuelRange: "43.01-44.00", payoutRate: 5054.9, note: "", isPending: false },
           { id: "h-3110-9", date: "2026-10-17T09:33", driver: "ก้า", plate: "ผอ 9836", origin: "ตังนำปากช่อง", destinations: "1)ร้านพีพีการเกษตร\n2)ร้านพลกรังการเกษตร\n3)ร้านธนกฤติการเกษตร\n4)ร้านรุ่งการเกษตร\n5)คุณสมเชษฐ์\n6)ร้านบ้านเราการเกษตร", stops: 6, weight: 3300, unloader: "มี", distance: 134, fuelPrice: 43.20, returnFee: 0, mapUrl: "https://maps.app.goo.gl/bskKVpcEgu27Zboo8?g_st=ic", distRange: "111-140", fuelRange: "43.01-44.00", payoutRate: 3764.3, note: "", isPending: false },
-          { id: "h-3110-10", date: "2026-10-17T14:40", driver: "ก้า", plate: "ผอ 9836", origin: "ตังนำปากช่อง", destinations: "1)สุรักษ์ แก้วสามทอง\n2)ชาวเกษตร หนองผักหนอก\n3)ชาวเกษตร ซับสนุ่น", stops: 3, weight: 3500, unloader: "มี", distance: 33, fuelPrice: 43.20, returnFee: 0, mapUrl: "https://maps.app.goo.gl/pM12PMNZcvM4s6PZ7?g_st=ac", distRange: "-", fuelRange: "43.01-44.00", payoutRate: 0, note: "นำไปรวมระยะทางกับวันที่ 15/10", isPending: true },
+          { id: "h-3110-10", date: "2026-10-17T14:40", driver: "ก้า", plate: "ผอ 9836", origin: "ตังนำปากช่อง", destinations: "1)สุรักษ์ แก้วสามทอง\n2)ชาวเกษตร หนองผักหนอก\n3)ชาวเกษตร ซับสนุ่น", stops: 3, weight: 3500, unloader: "มี", distance: 33, fuelPrice: 43.20, returnFee: 0, mapUrl: "https://maps.app.goo.gl/pM12PMNZcvM4s6PZ7?g_st=ac", distRange: "-", fuelRange: "43.01-44.00", payoutRate: 0, note: "จบเที่ยว (นำไปรวมระยะทางกับวันที่ 15/10 แล้ว)", isPending: false },
           { id: "h-3110-11", date: "2026-10-19T08:48", driver: "ก้า", plate: "ผอ 9836", origin: "ตังนำปากช่อง", destinations: "1)ผู้ใหญ่วิรัตน์ มหาชน\n2)ร้านฮวดชัยเกษตรภัณฑ์\n3)ร้านวงษ์ไอยรา\n4)ชาวเกษตร สวนมะเดื่อ\n5)ชาวเกษตร ศรีเทพ\n6)ชาวเกษตร เพชรละคร", stops: 6, weight: 3600, unloader: "ไม่มี", distance: 231, fuelPrice: 43.20, returnFee: 0, mapUrl: "https://maps.app.goo.gl/SZTYc3R18z5p3WAG7?g_st=ic", distRange: "231-260", fuelRange: "43.01-44.00", payoutRate: 5066.8, note: "", isPending: false },
           { id: "h-3110-12", date: "2026-10-20T10:11", driver: "ก้า", plate: "ผอ 9836", origin: "ตังนำปากช่อง", destinations: "1)ร้านฮุยเซงฮวด\n2)ร้านฉั่วฮ่อหลีการเกษตร\n3)ร้านธนาพรการเกษตร\n4)ร้านชูชาติพานิชย์\n5)หจก.เอ็น.ที.ริช อะโกรเทค\n6)ชาวเกษตรหนองน้ำใส", stops: 6, weight: 3600, unloader: "มี", distance: 226, fuelPrice: 43.20, returnFee: 0, mapUrl: "https://maps.app.goo.gl/M82ZmjD9QmWX314S8", distRange: "201-230", fuelRange: "43.01-44.00", payoutRate: 5054.9, note: "", isPending: false },
           { id: "h-3110-13", date: "2026-10-21T08:41", driver: "ก้า", plate: "ผอ 9836", origin: "ตังนำปากช่อง", destinations: "1)ก.รุ่งเรืองการเกษตร\n2)คุณสราวุธ\n3)คุณกฤติน\n4)ชาวเกษตร ดอนแขวน\n5)ร้านพรเจริญคลินิคเกษตร\n6)ชาวเกษตร ครบุรี1", stops: 6, weight: 3900, unloader: "มี", distance: 208, fuelPrice: 43.20, returnFee: 0, mapUrl: "https://maps.app.goo.gl/AtuBAEfB752WEQTc7?g_st=ac", distRange: "201-230", fuelRange: "43.01-44.00", payoutRate: 5054.9, note: "", isPending: false },
@@ -1476,6 +1555,40 @@
     let isStickyMapCollapsed = false;
     let mapZoomLevel = 1.0;
 
+    async function pushTripToGoogleSheetIfConfigured(tripObj, action = "upsert", originalDate = "") {
+      const webAppUrl = document.getElementById("gsheet-webapp-url")?.value.trim();
+      if (!webAppUrl) return;
+      try {
+        const payload = JSON.stringify({ ...tripObj, action, originalDate });
+        const sep = webAppUrl.includes("?") ? "&" : "?";
+        const url = `${webAppUrl}${sep}payload=${encodeURIComponent(payload)}`;
+        await fetch(url, { method: "GET", mode: "no-cors" });
+        const msg = action === "delete"
+          ? "ลบข้อมูลใน Google Sheet เรียบร้อยแล้ว"
+          : action === "update"
+            ? "อัปเดตการแก้ไขใน Google Sheet เรียบร้อยแล้ว"
+            : "ส่งข้อมูลเข้า Google Sheet เรียบร้อยแล้ว";
+        showToast(msg, "success");
+      } catch (e) {
+        showToast("บันทึกในเว็บแล้ว แต่ซิงค์กับ Google Sheet ไม่สำเร็จ", "error");
+      }
+    }
+
+    function toggleStickyMapCollapse() {
+      isStickyMapCollapsed = !isStickyMapCollapsed;
+      const wrapper = document.getElementById("cartoon-map-wrapper");
+      const icon = document.getElementById("icon-toggle-map");
+      if (wrapper && icon) {
+        if (isStickyMapCollapsed) {
+          wrapper.classList.add("hidden");
+          icon.className = "fa-solid fa-chevron-down text-xs";
+        } else {
+          wrapper.classList.remove("hidden");
+          icon.className = "fa-solid fa-chevron-up text-xs";
+        }
+      }
+    }
+
     function zoomCartoonMap(delta) {
       mapZoomLevel = Math.min(2.4, Math.max(0.6, Number((mapZoomLevel + delta).toFixed(2))));
       applyCartoonMapZoom();
@@ -1497,23 +1610,6 @@
       }
     }
 
-    function toggleStickyMapCollapse() {
-      isStickyMapCollapsed = !isStickyMapCollapsed;
-      const wrapper = document.getElementById("cartoon-map-wrapper");
-      const icon = document.getElementById("icon-toggle-map");
-      if (!wrapper || !icon) return;
-      if (isStickyMapCollapsed) {
-        wrapper.classList.add("hidden");
-        icon.className = "fa-solid fa-chevron-down text-xs";
-      } else {
-        wrapper.classList.remove("hidden");
-        icon.className = "fa-solid fa-chevron-up text-xs";
-      }
-    }
-
-    // =========================================================================
-    // HELPER & STORAGE & NAVIGATION FUNCTIONS
-    // =========================================================================
     function loadTripsFromStorage() {
       try {
         const saved = localStorage.getItem(STORAGE_KEY);
@@ -1604,8 +1700,8 @@
       const tabExt = document.getElementById("nav-tab-external");
       const tabDash = document.getElementById("nav-tab-dashboard");
 
-      const activeBtnCls = "px-3.5 py-1.5 rounded-2xl bg-white text-gray-900 font-cute font-bold text-xs sm:text-sm flex items-center gap-1.5 shadow-sm transition cursor-pointer";
-      const inactiveBtnCls = "px-3.5 py-1.5 rounded-2xl bg-[#696969] hover:bg-[#808080] text-gray-100 border border-[#A9A9A9]/60 font-cute font-semibold text-xs sm:text-sm flex items-center gap-1.5 transition cursor-pointer";
+      const activeBtnCls = "px-3.5 py-1.5 rounded-xl bg-white text-gray-900 font-cute font-bold text-xs sm:text-sm flex items-center gap-1.5 shadow-sm transition cursor-pointer whitespace-nowrap shrink-0";
+      const inactiveBtnCls = "px-3.5 py-1.5 rounded-xl bg-[#696969] hover:bg-[#808080] text-gray-100 border border-[#A9A9A9]/60 font-cute font-semibold text-xs sm:text-sm flex items-center gap-1.5 transition cursor-pointer whitespace-nowrap shrink-0";
 
       viewReg.classList.add("hidden");
       viewExt.classList.add("hidden");
@@ -1858,7 +1954,7 @@
     }
 
     function formatPayDateFromGviz(cell) {
-      if (!cell) return "ไม่ระบุ";
+      if (!cell) return "";
       if (cell.f && /^\d{1,2}\/\d{1,2}\/\d{4}/.test(cell.f)) {
         const p = cell.f.split(" ")[0].split("/");
         return `${p[0].padStart(2, "0")}/${p[1].padStart(2, "0")}/${p[2]}`;
@@ -1868,7 +1964,7 @@
       if (m) {
         return `${String(m[3]).padStart(2, "0")}/${String(parseInt(m[2], 10) + 1).padStart(2, "0")}/${m[1]}`;
       }
-      return cell.f || raw || "ไม่ระบุ";
+      return cell.f || raw || "";
     }
 
     async function syncFromGoogleSheet(showAlert = true) {
@@ -1883,6 +1979,7 @@
           fetchGoogleSheetTab(sheetId, "Data")
         ]);
 
+        // 1. อัปเดตตารางอัตราจ่ายจากชีท Data
         if (dataTable && dataTable.rows) {
           const map = { "มีคนลง": {}, "ไม่มีคนลง": {} };
           dataTable.rows.forEach(r => {
@@ -1901,6 +1998,7 @@
           }
         }
 
+        // 2. แปลงข้อมูลชีท "รอบปัจจุบัน"
         if (currTable && currTable.rows) {
           const parsedCurr = [];
           const rows = currTable.rows;
@@ -1950,6 +2048,7 @@
           }
         }
 
+        // 3. แปลงข้อมูลชีท "ประวัติ" แยกตามวันที่จ่าย (จบเที่ยวทั้งหมดแล้ว)
         if (histTable && histTable.rows) {
           const cols = histTable.cols || [];
           let payDateColIdx = cols.findIndex(col => (col.label || "").includes("วันที่จ่าย"));
@@ -1965,7 +2064,7 @@
             const destRaw = c[4]?.v ? String(c[4].v).trim() : "";
             if (!dtIso || !destRaw || destRaw === "สถานที่ส่ง") continue;
 
-            const payDate = formatPayDateFromGviz(c[payDateColIdx]) || formatPayDateFromGviz(c[19]);
+            const payDate = formatPayDateFromGviz(c[payDateColIdx]) || formatPayDateFromGviz(c[19]) || "ไม่ระบุ";
             const cycleRange = (c[cycleRangeColIdx]?.v ? String(c[cycleRangeColIdx].v).trim() : "") || (c[18]?.v ? String(c[18].v).trim() : "");
             const mapDist = parseFloat(c[8]?.v) || 0;
             const sumDistCell = parseFloat(c[9]?.v);
@@ -2029,36 +2128,17 @@
       } catch (err) {
         if (dot) {
           dot.className = "w-2 h-2 rounded-full bg-amber-400";
-          dot.title = "ใช้งานข้อมูลในเครื่อง (Google Sheet ยังไม่ได้เปิดสิทธิ์อ่านสาธารณะ)";
+          dot.title = "ใช้งานข้อมูลในเครื่อง";
         }
         if (statusText) {
-          statusText.innerHTML = `<span class="text-amber-700 font-semibold"><i class="fa-solid fa-circle-info mr-1"></i>ขณะนี้แสดงข้อมูลจากฐานข้อมูลที่ซิงค์ไว้ในเครื่อง</span> (หากต้องการดึงสดอัตโนมัติ ให้ตั้งค่าแชร์ Google Sheet เป็น "ทุกคนที่มีลิงก์อ่านได้")`;
+          statusText.innerHTML = `<span class="text-amber-700 font-semibold"><i class="fa-solid fa-circle-info mr-1"></i>ขณะนี้แสดงข้อมูลจากฐานข้อมูลที่ซิงค์ไว้ในเครื่อง</span>`;
         }
         if (showAlert) showToast("ไม่สามารถดึงข้อมูลออนไลน์ได้ (ตรวจสอบการตั้งค่าแชร์ของ Google Sheet)", "info");
       }
     }
 
-    async function pushTripToGoogleSheetIfConfigured(tripObj) {
-      const webAppUrl = document.getElementById("gsheet-webapp-url")?.value.trim();
-      if (!webAppUrl) {
-        showToast("บันทึกในเครื่องแล้ว (ยังไม่ได้ใส่ Web App URL จึงยังไม่ส่งเข้า Google Sheet)", "info");
-        return;
-      }
-      try {
-        await fetch(webAppUrl, {
-          method: "POST",
-          mode: "no-cors",
-          headers: { "Content-Type": "text/plain;charset=utf-8" },
-          body: JSON.stringify(tripObj)
-        });
-        showToast("ส่งข้อมูลเข้า Google Sheet เรียบร้อยแล้ว!", "success");
-        setTimeout(() => syncFromGoogleSheet(false), 1800);
-      } catch (e) {
-        showToast("บันทึกในเครื่องแล้ว แต่ส่งเข้า Google Sheet ไม่สำเร็จ", "error");
-      }
-    }
     // =========================================================================
-    // คำนวณเรทรถรับงานนอก (เจ้าของรถขับเอง: ตัดค่าแรงคนขับออกจากต้นทุน)
+    // คำนวณเรทรถรับงานนอก (เจ้าของรถขับเอง)
     // =========================================================================
     function calculateExternalRate(updateQuoteInput = true) {
       const distance = parseFloat(document.getElementById("ext-distance").value) || 0;
@@ -2244,6 +2324,7 @@
 
     function renderExternalJobsList() {
       const container = document.getElementById("ext-jobs-list");
+      if (!container) return;
       if (externalJobs.length === 0) {
         container.innerHTML = `<div class="text-center py-10 text-xs text-[#696969]">ยังไม่มีรายการงานนอกที่บันทึกไว้</div>`;
         return;
@@ -2369,7 +2450,7 @@
 
       subtitle.textContent = rawStops.length > 0
         ? `ต้นทาง ${origin} → ส่งครบทั้ง ${rawStops.length} จุด • ระยะทางรวม ${distance.toLocaleString("th-TH")} km`
-        : `ต้นทาง ${origin} • กรอกสถานที่ส่งหรือกด "ดูเส้นทาง" ในตารางเพื่อแสดงจุดแวะครบทุกจุด`;
+        : `ต้นทาง ${origin} • แสดงครบทุกจุดส่ง`;
 
       const nodes = [{ name: origin, type: "origin", num: "S" }];
       if (rawStops.length === 0) {
@@ -2503,7 +2584,7 @@
           destinations,
           distance,
           mapUrl,
-          labelTitle: "กำลังกรอกข้อมูล"
+          labelTitle: "กำลังกรอกข้อมูลในฟอร์ม"
         });
       }
     }
@@ -2517,9 +2598,9 @@
         destinations: trip.destinations,
         distance: trip.distance,
         mapUrl: trip.mapUrl,
-        labelTitle: `${formatThaiDate(trip.date)}`
+        labelTitle: `เที่ยววันที่ ${formatThaiDate(trip.date)}`
       });
-      if (isStickyMapCollapsed) toggleStickyMapCollapse();
+      document.getElementById("sticky-map-section")?.scrollIntoView({ behavior: "smooth", block: "nearest" });
     }
 
     function pasteSampleDestinations() {
@@ -2589,7 +2670,7 @@
     }
 
     // =========================================================================
-    // CRUD OPERATIONS (เพิ่ม / แก้ไข / ลบ / รวมระยะทาง)
+    // CRUD OPERATIONS (เพิ่ม / แก้ไข / ลบ / รวมระยะทาง + ซิงค์ Google Sheet)
     // =========================================================================
     function handleFormSubmit(e) {
       e.preventDefault();
@@ -2643,12 +2724,14 @@
       if (editId) {
         const idx = currentTrips.findIndex(t => t.id === editId);
         if (idx !== -1) {
+          const oldDate = currentTrips[idx].date;
           currentTrips[idx] = tripObj;
+          pushTripToGoogleSheetIfConfigured(tripObj, "update", oldDate);
           showToast("อัปเดตข้อมูลการวิ่งรถเรียบร้อยแล้ว", "success");
         }
       } else {
         currentTrips.unshift(tripObj);
-        pushTripToGoogleSheetIfConfigured(tripObj);
+        pushTripToGoogleSheetIfConfigured(tripObj, "insert", tripObj.date);
         showToast(
           isPending
             ? `บันทึกเที่ยวรอรวมระยะทาง (${distance} km) เรียบร้อย`
@@ -2696,7 +2779,7 @@
 
       calculateLiveRate();
       updateCartoonMapFromForm();
-      document.getElementById("trip-form")?.scrollIntoView({ behavior: "smooth", block: "start" });
+      window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
     function deleteTrip(id) {
@@ -2704,8 +2787,12 @@
         showToast("ข้อมูลย้อนหลังในประวัติไม่สามารถลบได้", "error");
         return;
       }
+      const target = currentTrips.find(t => t.id === id);
       currentTrips = currentTrips.filter(t => t.id !== id);
       saveTripsToStorage();
+      if (target) {
+        pushTripToGoogleSheetIfConfigured(target, "delete", target.date);
+      }
       if (document.getElementById("edit-trip-id").value === id) {
         resetForm(false);
       }
@@ -2752,6 +2839,7 @@
       trip.payoutRate = calc.rate;
       trip.note = trip.note ? `${trip.note} (จบเที่ยวคิดเรทเดี่ยว)` : "จบเที่ยวคิดเรทเดี่ยว";
       saveTripsToStorage();
+      pushTripToGoogleSheetIfConfigured(trip, "update", trip.date);
       renderAll();
       showToast(`คำนวณเรทเดี่ยวเรียบร้อย: ${calc.rate.toLocaleString("th-TH", { minimumFractionDigits: 2 })} บาท`, "success");
     }
@@ -2807,6 +2895,8 @@
       currentTrips = currentTrips.filter(t => t.id !== source.id);
 
       saveTripsToStorage();
+      pushTripToGoogleSheetIfConfigured(target, "update", target.date);
+      pushTripToGoogleSheetIfConfigured(source, "delete", source.date);
       closeMergeModal();
       renderAll();
       showToast(`รวมระยะทางเป็น ${combinedDist} km เรียบร้อย! อัตราจ่ายใหม่ ${calc.rate.toLocaleString("th-TH", { minimumFractionDigits: 2 })} บาท`, "success");
@@ -3072,7 +3162,7 @@
     }
 
     // =========================================================================
-    // REFERENCE RATE MODAL & EXCEL EXPORT (เรียง 1, 2, 3 คนละบรรทัดในช่องเดียวกัน)
+    // REFERENCE RATE MODAL & EXCEL EXPORT
     // =========================================================================
     function openRateModal() {
       document.getElementById("rate-modal").classList.remove("hidden");
@@ -3219,7 +3309,7 @@
           : `บันทึกการวิ่งรถ_วันที่จ่าย_${selectedCycleId.replace(/\//g, "-")}.xlsx`;
 
         XLSX.writeFile(wb, fileName);
-        showToast("ส่งออกไฟล์ Excel (.xlsx) เรียงสถานที่ส่งคนละบรรทัดสำเร็จ", "success");
+        showToast("ส่งออกไฟล์ Excel (.xlsx) สำเร็จ", "success");
       } catch (err) {
         console.error(err);
         showToast("เกิดข้อผิดพลาดในการสร้างไฟล์ Excel", "error");
