@@ -595,13 +595,21 @@
                 </div>
               </div>
 
-              <!-- Dropdown เลือกรอบตามวันที่จ่าย -->
-              <div class="flex items-center gap-2 bg-white px-3.5 py-2 rounded-2xl border-2 border-[#A9A9A9] shadow-sm">
-                <i class="fa-solid fa-calendar-check text-lg text-[#696969]"></i>
-                <label for="cycle-selector" class="text-xs font-semibold text-[#696969] whitespace-nowrap">เลือกรอบวันที่จ่าย:</label>
-                <select id="cycle-selector" name="cycle-selector" onchange="handleCycleChange()"
-                  class="bg-transparent text-xs sm:text-sm font-cute font-bold text-gray-800 focus:outline-none cursor-pointer pr-2">
-                </select>
+              <!-- Dropdown เลือกรอบตามวันที่จ่าย + ปุ่มตัดรอบจ่ายเงิน -->
+              <div class="flex flex-wrap items-center gap-2">
+                <button type="button" id="btn-open-close-cycle" onclick="openCloseCycleModal()"
+                  class="px-3.5 py-2 rounded-2xl bg-amber-500 hover:bg-amber-600 text-white text-xs sm:text-sm font-cute font-bold flex items-center gap-1.5 shadow-sm transition cursor-pointer">
+                  <i class="fa-solid fa-scissors"></i>
+                  <span>ตัดรอบจ่ายเงิน</span>
+                </button>
+
+                <div class="flex items-center gap-2 bg-white px-3.5 py-2 rounded-2xl border-2 border-[#A9A9A9] shadow-sm">
+                  <i class="fa-solid fa-calendar-check text-lg text-[#696969]"></i>
+                  <label for="cycle-selector" class="text-xs font-semibold text-[#696969] whitespace-nowrap">เลือกรอบวันที่จ่าย:</label>
+                  <select id="cycle-selector" name="cycle-selector" onchange="handleCycleChange()"
+                    class="bg-transparent text-xs sm:text-sm font-cute font-bold text-gray-800 focus:outline-none cursor-pointer pr-2">
+                  </select>
+                </div>
               </div>
             </div>
 
@@ -1114,6 +1122,66 @@
   </div>
 
   <!-- ======================================================================= -->
+  <!-- MODAL 1.5: ตัดรอบการวิ่งรถ & ระบุวันที่จ่ายเงิน                           -->
+  <!-- ======================================================================= -->
+  <div id="close-cycle-modal" class="fixed inset-0 z-50 hidden bg-black/50 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-[#F8F9FA] rounded-3xl border-2 border-[#A9A9A9] shadow-2xl max-w-lg w-full overflow-hidden">
+      <div class="px-5 py-4 bg-[#696969] text-white border-b border-[#A9A9A9] flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-2xl bg-amber-400 text-gray-900 flex items-center justify-center">
+            <i class="fa-solid fa-scissors text-xl"></i>
+          </div>
+          <div>
+            <h3 class="text-base font-cute font-bold">ตัดรอบการวิ่งรถ & บันทึกเข้าประวัติ</h3>
+            <p class="text-xs text-gray-200">ย้ายรายการรอบปัจจุบันทั้งหมดไปเก็บใน "ประวัติ" ตามวันที่จ่าย</p>
+          </div>
+        </div>
+        <button type="button" onclick="closeCloseCycleModal()" class="w-9 h-9 rounded-2xl bg-[#808080] hover:bg-[#A9A9A9] text-white flex items-center justify-center cursor-pointer">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <form onsubmit="confirmCloseCycle(event)" class="p-5 space-y-4">
+        <div id="close-cycle-summary-box" class="bg-amber-50 border border-amber-300 rounded-2xl p-3.5 text-xs space-y-1 text-gray-800">
+          <!-- เติมรายละเอียดรอบปัจจุบันอัตโนมัติ -->
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <div>
+            <label for="close-cycle-paydate" class="block text-xs font-bold text-gray-700 mb-1.5">
+              วันที่จ่ายเงิน <span class="text-rose-600">*</span>
+            </label>
+            <input type="date" id="close-cycle-paydate" name="close-cycle-paydate" required
+              class="w-full px-3.5 py-2.5 rounded-2xl bg-white border-2 border-[#A9A9A9] text-sm font-bold text-gray-900 focus:outline-none focus:border-emerald-500">
+          </div>
+
+          <div>
+            <label for="close-cycle-range" class="block text-xs font-bold text-gray-700 mb-1.5">
+              รอบวันที่วิ่งรถ <span class="text-rose-600">*</span>
+            </label>
+            <input type="text" id="close-cycle-range" name="close-cycle-range" required placeholder="เช่น 26/11 - 10/12/2569"
+              class="w-full px-3.5 py-2.5 rounded-2xl bg-white border-2 border-[#A9A9A9] text-sm font-bold text-gray-900 focus:outline-none focus:border-emerald-500">
+          </div>
+        </div>
+
+        <p class="text-[11px] text-[#696969] leading-relaxed">
+          * เมื่อกดยืนยัน ระบบจะย้ายรายการวิ่งรถใน <strong>รอบปัจจุบัน</strong> ทั้งหมดไปเก็บในเมนู <strong>ประวัติ (ตามวันที่จ่ายที่ระบุ)</strong> และส่งคำสั่งไปอัปเดตชีท <strong>ประวัติ</strong> และล้างชีท <strong>รอบปัจจุบัน</strong> ใน Google Sheet ให้โดยอัตโนมัติ
+        </p>
+
+        <div class="flex items-center justify-end gap-2 pt-2">
+          <button type="button" onclick="closeCloseCycleModal()" class="px-4 py-2.5 rounded-2xl bg-[#D3D3D3] hover:bg-[#C0C0C0] text-gray-800 text-xs font-cute font-bold cursor-pointer">
+            ยกเลิก
+          </button>
+          <button type="submit" class="px-5 py-2.5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-cute font-bold flex items-center gap-2 shadow-sm cursor-pointer">
+            <i class="fa-solid fa-check-double"></i>
+            <span>ยืนยันตัดรอบ & ย้ายเข้าประวัติ</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ======================================================================= -->
   <!-- MODAL 2: ตารางอัตราค่าขนส่งมาตรฐาน (Data Sheet)                          -->
   <!-- ======================================================================= -->
   <div id="rate-modal" class="fixed inset-0 z-50 hidden bg-black/50 backdrop-blur-sm flex items-center justify-center p-4">
@@ -1269,6 +1337,30 @@ function handleWrite(rawJson) {
   if (action === "delete") {
     if (matchRow !== -1) sheet.deleteRow(matchRow);
     return ContentService.createTextOutput(JSON.stringify({ status: "deleted", row: matchRow }))
+      .setMimeType(ContentService.MimeType.JSON);
+  }
+
+  if (action === "close_cycle") {
+    var histSheet = ss.getSheetByName("ประวัติ");
+    var lastRow = sheet.getLastRow();
+    if (histSheet && lastRow >= 3) {
+      var numRows = lastRow - 2;
+      var srcValues = sheet.getRange(3, 1, numRows, 16).getValues();
+      var validRows = srcValues.filter(function(r) { return r[0] !== "" && r[0] !== null; });
+      if (validRows.length > 0) {
+        var histStartRow = histSheet.getLastRow() + 1;
+        var outRows = validRows.map(function(r) {
+          return [
+            r[0], r[1], r[2], r[3], r[4], r[5], r[6], r[7], r[8], r[9],
+            "", r[10], r[11], r[12], r[13], r[14], "", r[15],
+            data.cycleRange || "", data.payDate || ""
+          ];
+        });
+        histSheet.getRange(histStartRow, 1, outRows.length, 20).setValues(outRows);
+        sheet.getRange(3, 1, numRows, 16).clearContent();
+      }
+    }
+    return ContentService.createTextOutput(JSON.stringify({ status: "cycle_closed" }))
       .setMimeType(ContentService.MimeType.JSON);
   }
 
@@ -2904,6 +2996,107 @@ function normalizeDateKey(val) {
     }
 
     // =========================================================================
+    // ตัดรอบการวิ่งรถ & ย้ายเข้าประวัติตามวันที่จ่าย
+    // =========================================================================
+    function formatIsoToThaiSlashDate(isoDateStr) {
+      if (!isoDateStr) return "";
+      const [y, m, d] = isoDateStr.split("-");
+      if (!y || !m || !d) return isoDateStr;
+      const thaiYear = parseInt(y, 10) + 543;
+      return `${d.padStart(2, "0")}/${m.padStart(2, "0")}/${thaiYear}`;
+    }
+
+    function openCloseCycleModal() {
+      if (selectedCycleId !== "CURRENT") {
+        showToast("กรุณาเลือก 'รอบปัจจุบัน' ก่อนทำการตัดรอบ", "error");
+        return;
+      }
+      if (currentTrips.length === 0) {
+        showToast("ยังไม่มีรายการวิ่งรถในรอบปัจจุบันให้ตัดรอบ", "error");
+        return;
+      }
+
+      const pendingCount = currentTrips.filter(t => t.isPending).length;
+      const stats = computeCycleStats(currentTrips);
+
+      // เดาช่วงวันที่วิ่งอัตโนมัติจากวันแรกถึงวันสุดท้ายในรอบปัจจุบัน
+      const sortedDates = [...currentTrips]
+        .map(t => new Date(t.date))
+        .filter(d => !isNaN(d.getTime()))
+        .sort((a, b) => a - b);
+
+      let autoRange = "";
+      if (sortedDates.length > 0) {
+        const first = sortedDates[0];
+        const last = sortedDates[sortedDates.length - 1];
+        const fStr = `${String(first.getDate()).padStart(2, "0")}/${String(first.getMonth() + 1).padStart(2, "0")}`;
+        const lStr = `${String(last.getDate()).padStart(2, "0")}/${String(last.getMonth() + 1).padStart(2, "0")}/${last.getFullYear() + 543}`;
+        autoRange = `${fStr} - ${lStr}`;
+      }
+
+      // ตั้งค่าเริ่มต้นวันที่จ่าย (วันที่ 15 หรือ สิ้นเดือนถัดไป)
+      const now = new Date();
+      const day = now.getDate();
+      let defaultPay = new Date(now.getFullYear(), now.getMonth(), day <= 15 ? 15 : new Date(now.getFullYear(), now.getMonth() + 1, 0).getDate());
+      const offsetMs = defaultPay.getTimezoneOffset() * 60000;
+      document.getElementById("close-cycle-paydate").value = new Date(defaultPay.getTime() - offsetMs).toISOString().slice(0, 10);
+      document.getElementById("close-cycle-range").value = autoRange;
+
+      document.getElementById("close-cycle-summary-box").innerHTML = `
+        <div class="font-cute font-bold text-amber-950 text-sm">สรุปรอบปัจจุบันที่จะตัดรอบ:</div>
+        <div>• จำนวนเที่ยววิ่ง: <strong>${stats.tripCount} เที่ยว</strong> • รวมระยะทาง: <strong>${stats.totalKm.toLocaleString("th-TH")} km</strong></div>
+        <div>• ยอดรวมสุทธิ: <strong>${stats.gross.toLocaleString("th-TH", { minimumFractionDigits: 2 })} บ.</strong> • ยอดรับจริง (หัก 5%+1%): <strong class="text-emerald-700">${stats.net.toLocaleString("th-TH", { minimumFractionDigits: 2 })} บ.</strong></div>
+        ${pendingCount > 0 ? `<div class="text-rose-700 font-bold mt-1"><i class="fa-solid fa-triangle-exclamation mr-1"></i>คำเตือน: มี ${pendingCount} เที่ยวที่ยังรอรวมระยะทาง (หากตัดรอบเลยจะถูกจบเที่ยวอัตโนมัติ)</div>` : ""}
+      `;
+
+      document.getElementById("close-cycle-modal").classList.remove("hidden");
+    }
+
+    function closeCloseCycleModal() {
+      document.getElementById("close-cycle-modal").classList.add("hidden");
+    }
+
+    function confirmCloseCycle(e) {
+      e.preventDefault();
+      const payDateIso = document.getElementById("close-cycle-paydate").value;
+      const cycleRange = document.getElementById("close-cycle-range").value.trim();
+      if (!payDateIso || !cycleRange) return;
+
+      const payDateThai = formatIsoToThaiSlashDate(payDateIso);
+      const closedTrips = currentTrips.map(t => ({
+        ...t,
+        isPending: false,
+        note: t.note || (Number(t.payoutRate) === 0 ? "จบเที่ยวในรอบ" : "")
+      }));
+
+      // รวมเข้า HISTORY_CYCLES (หากวันที่จ่ายซ้ำให้ต่อท้ายรอบเดิม ถ้าใหม่ให้เพิ่มรอบใหม่ด้านบนสุด)
+      const existingIdx = HISTORY_CYCLES.findIndex(c => c.payDate === payDateThai);
+      if (existingIdx !== -1) {
+        HISTORY_CYCLES[existingIdx].trips.push(...closedTrips);
+      } else {
+        HISTORY_CYCLES.unshift({
+          payDate: payDateThai,
+          cycleRange,
+          trips: closedTrips
+        });
+      }
+
+      // ส่งคำสั่งตัดรอบไปที่ Google Sheet (ย้ายจาก "รอบปัจจุบัน" -> "ประวัติ" และล้างรอบปัจจุบัน)
+      pushTripToGoogleSheetIfConfigured({ payDate: payDateThai, cycleRange }, "close_cycle", "");
+
+      // ล้างรอบปัจจุบันเพื่อเริ่มรอบใหม่
+      currentTrips = [];
+      saveTripsToStorage();
+      closeCloseCycleModal();
+
+      // สลับไปดูรอบที่เพิ่งตัดในประวัติทันที
+      selectedCycleId = payDateThai;
+      populateCycleSelector();
+      renderAll();
+      showToast(`ตัดรอบวันที่จ่าย ${payDateThai} เรียบร้อยแล้ว!`, "success");
+    }
+
+    // =========================================================================
     // RENDER UI (DASHBOARD + PENDING BANNER + TABLE)
     // =========================================================================
     function renderAll() {
@@ -2912,16 +3105,19 @@ function normalizeDateKey(val) {
       const headingEl = document.getElementById("table-cycle-heading");
       const subheadingEl = document.getElementById("table-cycle-subheading");
       const resetDemoBtn = document.getElementById("btn-reset-demo");
+      const closeCycleBtn = document.getElementById("btn-open-close-cycle");
 
       if (selectedCycleId === "CURRENT") {
         headingEl.textContent = "รายการวิ่งรถ: รอบปัจจุบัน";
         subheadingEl.textContent = "แสดงข้อมูลจากชีท \"รอบปัจจุบัน\" (ยังไม่ถึงวันจ่าย)";
         resetDemoBtn.classList.remove("hidden");
+        if (closeCycleBtn) closeCycleBtn.classList.remove("hidden");
       } else {
         const cycleObj = HISTORY_CYCLES.find(c => c.payDate === selectedCycleId);
         headingEl.textContent = `ประวัติการวิ่งรถ: วันที่จ่าย ${selectedCycleId}`;
         subheadingEl.textContent = cycleObj ? `รอบวิ่งวันที่ ${cycleObj.cycleRange} (ข้อมูลย้อนหลังจากชีท "ประวัติ")` : "";
         resetDemoBtn.classList.add("hidden");
+        if (closeCycleBtn) closeCycleBtn.classList.add("hidden");
       }
 
       renderPendingBanner(activeList);
