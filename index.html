@@ -311,7 +311,6 @@
                 <span>วันที่แบบไทย: <strong id="input-date-thai-preview" class="text-white">-</strong></span>
               </p>
             </div>
-            </div>
 
             <div>
               <label for="input-driver" class="block text-xs font-semibold text-gray-100 mb-1.5">
@@ -632,6 +631,11 @@
               <select id="filter-unloader" name="filter-unloader" onchange="renderTripsTable()"
                 class="px-3.5 py-2 rounded-2xl bg-white border border-[#A9A9A9] text-xs font-medium text-gray-700 focus:outline-none focus:border-[#696969] cursor-pointer">
                 <option value="ALL">คนลง: ทั้งหมด</option>
+                <option value="มี">เฉพาะ: มีคนลง</option>
+                <option value="ไม่มี">เฉพาะ: ไม่มีคนลง</option>
+                <option value="PENDING">เฉพาะ: รอรวมระยะทาง</option>
+              </select>
+
               <button type="button" id="btn-clear-current" onclick="clearCurrentCycleTrips()" title="ล้างรายการรอบปัจจุบันเพื่อเริ่มรอบใหม่ (ไม่บันทึกซ้ำเข้าประวัติ)"
                 class="px-3.5 py-2 rounded-2xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-300 text-xs font-bold transition cursor-pointer">
                 <i class="fa-solid fa-broom mr-1"></i>ล้างรอบนี้
@@ -1642,9 +1646,16 @@ function normalizeDateKey(val) {
     const GSHEET_CFG_KEY = "ka_truck_gsheet_cfg_v1";
     const LAST_FUEL_KEY = "ka_truck_last_fuel_price_v1";
     const EXT_LAST_FUEL_KEY = "ka_truck_ext_last_fuel_price_v1";
+    let currentTrips = [];
     let liveRateLookupMap = null;
     let selectedCycleId = "CURRENT";
     let manualStopsOverride = false;
+    let modalRateTab = "มีคนลง";
+    let currentMergeSourceId = null;
+    let activeMainTab = "regular";
+    let externalJobs = [];
+    let isStickyMapCollapsed = false;
+    let mapZoomLevel = 1.0;
     function saveLastFuelPrice(val, isExternal = false) {
       const num = parseFloat(val);
       if (isNaN(num) || num <= 0) return;
@@ -1762,15 +1773,6 @@ function normalizeDateKey(val) {
       const dateInput = document.getElementById("input-date");
       if (dateInput) dateInput.value = localIso;
       updateThaiDatePreview();
-    }
-
-    function formatFuelInput() {
-      const el = document.getElementById("input-fuel");
-      if (!el || !el.value) return;
-      const num = parseFloat(el.value);
-      if (!isNaN(num)) {
-        el.value = num.toFixed(2);
-      }
     }
 
     function handleDestinationsChange() {
