@@ -299,13 +299,18 @@
                 วันที่วิ่งรถ <span class="text-rose-300">*</span>
               </label>
               <div class="flex gap-1.5">
-                <input type="datetime-local" id="input-date" name="input-date" required
+                <input type="datetime-local" id="input-date" name="input-date" required oninput="updateThaiDatePreview()"
                   class="w-full px-3.5 py-2.5 rounded-2xl border-2 border-[#A9A9A9] text-sm text-gray-900 bg-[#F8F9FA] focus:outline-none focus:ring-2 focus:ring-emerald-400 transition">
                 <button type="button" onclick="setNowDate()" title="ตั้งเป็นเวลาปัจจุบัน"
                   class="px-3 py-2 rounded-2xl bg-[#808080] hover:bg-[#A9A9A9] text-white border border-[#C0C0C0] text-xs font-medium shrink-0 transition cursor-pointer">
                   <i class="fa-solid fa-clock text-base"></i>
                 </button>
               </div>
+              <p class="text-[11px] text-emerald-200 mt-1 flex items-center gap-1">
+                <i class="fa-regular fa-calendar"></i>
+                <span>วันที่แบบไทย: <strong id="input-date-thai-preview" class="text-white">-</strong></span>
+              </p>
+            </div>
             </div>
 
             <div>
@@ -627,10 +632,10 @@
               <select id="filter-unloader" name="filter-unloader" onchange="renderTripsTable()"
                 class="px-3.5 py-2 rounded-2xl bg-white border border-[#A9A9A9] text-xs font-medium text-gray-700 focus:outline-none focus:border-[#696969] cursor-pointer">
                 <option value="ALL">คนลง: ทั้งหมด</option>
-                <option value="มี">เฉพาะ: มีคนลง</option>
-                <option value="ไม่มี">เฉพาะ: ไม่มีคนลง</option>
-                <option value="PENDING">เฉพาะ: รอรวมระยะทาง</option>
-              </select>
+              <button type="button" id="btn-clear-current" onclick="clearCurrentCycleTrips()" title="ล้างรายการรอบปัจจุบันเพื่อเริ่มรอบใหม่ (ไม่บันทึกซ้ำเข้าประวัติ)"
+                class="px-3.5 py-2 rounded-2xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-300 text-xs font-bold transition cursor-pointer">
+                <i class="fa-solid fa-broom mr-1"></i>ล้างรอบนี้
+              </button>
 
               <button type="button" id="btn-reset-demo" onclick="resetToDefaultExcelData()" title="โหลดข้อมูลต้นฉบับจากไฟล์ Excel"
                 class="px-3.5 py-2 rounded-2xl bg-white hover:bg-[#D3D3D3] text-[#696969] border border-[#A9A9A9] text-xs font-medium transition cursor-pointer">
@@ -1730,12 +1735,33 @@ function normalizeDateKey(val) {
       showToast("รีเซ็ตเป็นข้อมูลต้นฉบับจาก Excel เรียบร้อยแล้ว", "info");
     }
 
+    function clearCurrentCycleTrips() {
+      if (selectedCycleId !== "CURRENT") {
+        showToast("กรุณาเลือก 'รอบปัจจุบัน' ก่อนทำการล้างรายการ", "error");
+        return;
+      }
+      currentTrips = [];
+      saveTripsToStorage();
+      resetForm(false);
+      renderAll();
+      showToast("ล้างรายการรอบปัจจุบันเรียบร้อยแล้ว พร้อมเริ่มบันทึกเที่ยวใหม่!", "success");
+    }
+
+    function updateThaiDatePreview() {
+      const val = document.getElementById("input-date")?.value;
+      const previewEl = document.getElementById("input-date-thai-preview");
+      if (previewEl) {
+        previewEl.textContent = val ? formatThaiDate(val) : "-";
+      }
+    }
+
     function setNowDate() {
       const now = new Date();
       const offsetMs = now.getTimezoneOffset() * 60000;
       const localIso = new Date(now.getTime() - offsetMs).toISOString().slice(0, 16);
       const dateInput = document.getElementById("input-date");
       if (dateInput) dateInput.value = localIso;
+      updateThaiDatePreview();
     }
 
     function formatFuelInput() {
@@ -2877,6 +2903,7 @@ function normalizeDateKey(val) {
       document.getElementById("edit-badge").classList.remove("hidden");
       document.getElementById("btn-cancel-edit").classList.remove("hidden");
 
+      updateThaiDatePreview();
       calculateLiveRate();
       updateCartoonMapFromForm();
       window.scrollTo({ top: 0, behavior: "smooth" });
@@ -3113,18 +3140,21 @@ function normalizeDateKey(val) {
       const headingEl = document.getElementById("table-cycle-heading");
       const subheadingEl = document.getElementById("table-cycle-subheading");
       const resetDemoBtn = document.getElementById("btn-reset-demo");
+      const clearCurrentBtn = document.getElementById("btn-clear-current");
       const closeCycleBtn = document.getElementById("btn-open-close-cycle");
 
       if (selectedCycleId === "CURRENT") {
         headingEl.textContent = "รายการวิ่งรถ: รอบปัจจุบัน";
         subheadingEl.textContent = "แสดงข้อมูลจากชีท \"รอบปัจจุบัน\" (ยังไม่ถึงวันจ่าย)";
         resetDemoBtn.classList.remove("hidden");
+        if (clearCurrentBtn) clearCurrentBtn.classList.remove("hidden");
         if (closeCycleBtn) closeCycleBtn.classList.remove("hidden");
       } else {
         const cycleObj = HISTORY_CYCLES.find(c => c.payDate === selectedCycleId);
         headingEl.textContent = `ประวัติการวิ่งรถ: วันที่จ่าย ${selectedCycleId}`;
         subheadingEl.textContent = cycleObj ? `รอบวิ่งวันที่ ${cycleObj.cycleRange} (ข้อมูลย้อนหลังจากชีท "ประวัติ")` : "";
         resetDemoBtn.classList.add("hidden");
+        if (clearCurrentBtn) clearCurrentBtn.classList.add("hidden");
         if (closeCycleBtn) closeCycleBtn.classList.add("hidden");
       }
 
