@@ -1635,34 +1635,34 @@ function normalizeDateKey(val) {
     const STORAGE_KEY = "ka_truck_trip_log_v4";
     const EXT_STORAGE_KEY = "ka_truck_external_calc_v2";
     const GSHEET_CFG_KEY = "ka_truck_gsheet_cfg_v1";
-
-    let currentTrips = [];
+    const LAST_FUEL_KEY = "ka_truck_last_fuel_price_v1";
+    const EXT_LAST_FUEL_KEY = "ka_truck_ext_last_fuel_price_v1";
     let liveRateLookupMap = null;
     let selectedCycleId = "CURRENT";
     let manualStopsOverride = false;
-    let modalRateTab = "มีคนลง";
-    let currentMergeSourceId = null;
-    let activeMainTab = "regular";
-    let externalJobs = [];
-    let isStickyMapCollapsed = false;
-    let mapZoomLevel = 1.0;
-
-    async function pushTripToGoogleSheetIfConfigured(tripObj, action = "upsert", originalDate = "") {
-      const webAppUrl = document.getElementById("gsheet-webapp-url")?.value.trim();
-      if (!webAppUrl) return;
+    function saveLastFuelPrice(val, isExternal = false) {
+      const num = parseFloat(val);
+      if (isNaN(num) || num <= 0) return;
       try {
-        const payload = JSON.stringify({ ...tripObj, action, originalDate });
-        const sep = webAppUrl.includes("?") ? "&" : "?";
-        const url = `${webAppUrl}${sep}payload=${encodeURIComponent(payload)}`;
-        await fetch(url, { method: "GET", mode: "no-cors" });
-        const msg = action === "delete"
-          ? "ลบข้อมูลใน Google Sheet เรียบร้อยแล้ว"
-          : action === "update"
-            ? "อัปเดตการแก้ไขใน Google Sheet เรียบร้อยแล้ว"
-            : "ส่งข้อมูลเข้า Google Sheet เรียบร้อยแล้ว";
-        showToast(msg, "success");
-      } catch (e) {
-        showToast("บันทึกในเว็บแล้ว แต่ซิงค์กับ Google Sheet ไม่สำเร็จ", "error");
+        localStorage.setItem(isExternal ? EXT_LAST_FUEL_KEY : LAST_FUEL_KEY, num.toFixed(2));
+      } catch (e) {}
+    }
+
+    function getLastFuelPrice(defaultVal = "39.60", isExternal = false) {
+      try {
+        const saved = localStorage.getItem(isExternal ? EXT_LAST_FUEL_KEY : LAST_FUEL_KEY);
+        if (saved && !isNaN(parseFloat(saved))) return parseFloat(saved).toFixed(2);
+      } catch (e) {}
+      return defaultVal;
+    }
+
+    function formatFuelInput() {
+      const el = document.getElementById("input-fuel");
+      if (!el || !el.value) return;
+      const num = parseFloat(el.value);
+      if (!isNaN(num)) {
+        el.value = num.toFixed(2);
+        saveLastFuelPrice(num, false);
       }
     }
 
@@ -1947,7 +1947,8 @@ function normalizeDateKey(val) {
       loadExternalJobsFromStorage();
       loadGoogleSheetConfig();
       setNowDate();
-      document.getElementById("input-fuel").value = "39.60";
+      document.getElementById("input-fuel").value = getLastFuelPrice("39.60", false);
+      document.getElementById("ext-fuel-price").value = getLastFuelPrice("39.60", true);
       document.getElementById("ext-job-date").value = new Date().toISOString().slice(0, 10);
       populateCycleSelector();
       calculateLiveRate();
@@ -2237,6 +2238,7 @@ function normalizeDateKey(val) {
       const distance = parseFloat(document.getElementById("ext-distance").value) || 0;
       const consumption = parseFloat(document.getElementById("ext-consumption").value) || 1;
       const fuelPrice = parseFloat(document.getElementById("ext-fuel-price").value) || 0;
+      saveLastFuelPrice(fuelPrice, true);
       const maintenance = parseFloat(document.getElementById("ext-maintenance").value) || 0;
       const toll = parseFloat(document.getElementById("ext-toll").value) || 0;
       const profitPct = parseFloat(document.getElementById("ext-profit-pct").value) || 0;
@@ -2721,6 +2723,10 @@ function normalizeDateKey(val) {
       const unloaderVal = unloaderEl ? unloaderEl.value : "มี";
       const isPending = document.getElementById("input-is-pending").checked;
 
+      if (!isNaN(fuelVal) && fuelVal > 0) {
+        saveLastFuelPrice(fuelVal, false);
+      }
+
       const distRangeEl = document.getElementById("calc-dist-range");
       const fuelRangeEl = document.getElementById("calc-fuel-range");
       const payoutEl = document.getElementById("calc-payout-rate");
@@ -2779,6 +2785,7 @@ function normalizeDateKey(val) {
       const unloader = document.querySelector('input[name="unloader"]:checked')?.value || "มี";
       const distance = parseFloat(document.getElementById("input-distance").value) || 0;
       const fuelPrice = parseFloat(document.getElementById("input-fuel").value) || 0;
+      saveLastFuelPrice(fuelPrice, false);
       const returnFee = parseFloat(document.getElementById("input-return-fee").value) || 0;
       const mapUrl = document.getElementById("input-map").value.trim();
       const note = document.getElementById("input-note").value.trim();
@@ -2903,6 +2910,7 @@ function normalizeDateKey(val) {
       document.getElementById("input-stops").value = "0";
       document.getElementById("input-weight").value = "";
       document.getElementById("input-distance").value = "";
+      document.getElementById("input-fuel").value = getLastFuelPrice("39.60", false);
       document.getElementById("input-return-fee").value = "";
       document.getElementById("input-map").value = "";
       document.getElementById("input-note").value = "";
@@ -3225,10 +3233,20 @@ function normalizeDateKey(val) {
       if (isNaN(d.getTime())) return isoStr;
       const day = String(d.getDate()).padStart(2, "0");
       const month = String(d.getMonth() + 1).padStart(2, "0");
-      const year = d.getFullYear();
+      const year = d.getFullYear() < 2400 ? d.getFullYear() + 543 : d.getFullYear();
       const hour = String(d.getHours()).padStart(2, "0");
       const min = String(d.getMinutes()).padStart(2, "0");
       return `${day}/${month}/${year} ${hour}:${min}`;
+    }
+
+    function formatThaiDateOnly(isoStr) {
+      if (!isoStr) return "-";
+      const d = new Date(isoStr);
+      if (isNaN(d.getTime())) return isoStr;
+      const day = String(d.getDate()).padStart(2, "0");
+      const month = String(d.getMonth() + 1).padStart(2, "0");
+      const year = d.getFullYear() < 2400 ? d.getFullYear() + 543 : d.getFullYear();
+      return `${day}/${month}/${year}`;
     }
 
     function escapeHTML(str) {
